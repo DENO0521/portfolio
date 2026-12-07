@@ -32,90 +32,133 @@
     applyMotion();
   });
   applyMotion();
+  // Keep each native dialog modal (and keyboard focus contained) through its exit.
+  const active = new Map();
+  function changeDialog(dialog, entering) {
+    const previous = active.get(dialog);
+    if (previous?.entering === entering) return previous.finished;
+    if (!previous && dialog.open === entering) return Promise.resolve(true);
+    if (previous) previous.interrupt();
+
+    const drawer = dialog === menu;
+    if (entering && !dialog.open) dialog.showModal();
+    dialog.toggleAttribute('data-closing', !entering);
+    function settle() {
+      if (!entering && dialog.open) {
+        dialog.close();
+        if (drawer) opener.focus({preventScroll:true});
+      }
+      dialog.removeAttribute('data-closing');
+      dialog.style.removeProperty('opacity');
+      dialog.style.removeProperty('transform');
+    }
+    if (root.dataset.motion === 'off' || document.hidden || !window.PortfolioMotion || !dialog.animate) {
+      settle();
+      return Promise.resolve(true);
+    }
+
+    const hiddenTransform = drawer ? 'translateX(100%)' : 'scale(.95)';
+    const shownTransform = drawer ? 'translateX(0%)' : 'scale(1)';
+    const initialTransform = previous ? null : entering ? hiddenTransform : shownTransform;
+    const initialOpacity = previous ? null : entering ? 0 : 1;
+    const animation = window.PortfolioMotion.animate(dialog, {
+      transform: [initialTransform, entering ? shownTransform : hiddenTransform],
+      opacity: [initialOpacity, entering ? 1 : 0]
+    }, {
+      transform: {duration: drawer || entering ? .26 : .2, ease: entering ? [.16,1,.3,1] : [.4,0,.8,1]},
+      opacity: {duration: .2, ease: 'easeOut'}
+    });
+
+    let resolve;
+    const finished = new Promise(done => { resolve = done; });
+    const flight = {
+      entering, finished,
+      interrupt() {
+        active.delete(dialog);
+        animation.stop(); // Preserve the current frame for a reversal.
+        resolve(false);
+      },
+      finish() {
+        if (active.get(dialog) !== flight) return;
+        active.delete(dialog);
+        animation.cancel();
+        settle();
+        resolve(true);
+      }
+    };
+    active.set(dialog, flight);
+    animation.finished.then(flight.finish, flight.finish);
+    return finished;
+  }
+
+  const dialogs = window.portfolioDialog = {
+    open: dialog => changeDialog(dialog, true),
+    close: dialog => changeDialog(dialog, false)
+  };
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dialogs.close(dialog);
+    });
+  });
+  function finishMotion() {
+    for (const flight of active.values()) flight.finish();
+  }
+  document.addEventListener('site:motion', () => {
+    if (root.dataset.motion === 'off') finishMotion();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishMotion(); });
+
   opener.addEventListener('click', () => {
-    menu.showModal();
+    dialogs.open(menu);
     opener.setAttribute('aria-expanded', 'true');
   });
-  menu.querySelector('.site-menu-close').addEventListener('click', () => menu.close());
-  menu.addEventListener('click', event => { if (event.target.closest('a')) menu.close(); });
-  menu.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'));
+  menu.querySelector('.site-menu-close').addEventListener('click', () => dialogs.close(menu));
+  menu.addEventListener('click', async event => {
+    const link = event.target.closest('a');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (menu.hasAttribute('data-closing')) return;
+    if (await dialogs.close(menu)) location.assign(link.href);
+  });
+  menu.addEventListener('close', () => opener.setAttribute('aria-expanded', String(menu.open)));
   matchMedia('(max-width:820px)').addEventListener('change', event => {
-    if (!event.matches && menu.open) menu.close();
+    if (!event.matches && menu.open) dialogs.close(menu);
   });
 })();
 
-(()=>{
-  // Specular border cursor tracking across all .spec-card + 3D tilt on .project-cover
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    document.querySelectorAll('.spec-card').forEach(card=>{
-      const isCover=card.classList.contains('project-cover');
-      let pending=0,cx=0,cy=0;
-      card.addEventListener('pointermove',e=>{
-        if(document.documentElement.dataset.motion==='off')return;
-        cx=e.clientX;cy=e.clientY;
-        if(pending)return;
-        pending=requestAnimationFrame(()=>{
-          pending=0;
-          const b=card.getBoundingClientRect();
-          const x=cx-b.left,y=cy-b.top;
-          card.style.setProperty('--mx',x+'px');
-          card.style.setProperty('--my',y+'px');
-          if(isCover){
-            const px=Math.max(0,Math.min(x/b.width,1)),py=Math.max(0,Math.min(y/b.height,1));
-            card.style.setProperty('--pointer-x',px*100+'%');
-            card.style.setProperty('--pointer-y',py*100+'%');
-            card.style.setProperty('--tilt-x',(py-.5)*-6+'deg');
-            card.style.setProperty('--tilt-y',(px-.5)*6+'deg');
-          }
-        });
-      });
-      if(isCover){
-        card.addEventListener('pointerleave',()=>{
-          if(pending)cancelAnimationFrame(pending);pending=0;
-          card.style.setProperty('--tilt-x','0deg');
-          card.style.setProperty('--tilt-y','0deg');
-        });
+(() => {
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('scroll-bar');
+  function updateProgress() {
+    nav.classList.toggle('scrolled', scrollY > 24);
+    const travel = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    bar.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / travel)));
+  }
+  updateProgress();
+  addEventListener('scroll', updateProgress, {passive:true});
+  addEventListener('resize', updateProgress);
+
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('in'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    // Stagger only siblings arriving together. A single card entering on mobile is immediate.
+    const groups = new Map();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      const group = item.parentElement;
+      if (group.matches('.build-grid, .route')) {
+        const index = groups.get(group) || 0;
+        item.style.setProperty('--reveal-delay', (index * 650) + 'ms');
+        groups.set(group, index + 1);
       }
-    });
-  }
-
-})();
-/* Scroll progress, nav morph, reveal & metric counters */
-(()=>{
-  const root=document.documentElement;
-  const motionOff=()=>root.dataset.motion==='off';
-  const nav=document.getElementById('nav');
-  const bar=document.getElementById('scroll-bar');
-  const onScroll=()=>{
-    const y=scrollY;
-    nav.classList.toggle('scrolled',y>24);
-    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    bar.style.setProperty('--p',Math.min(1,Math.max(0,y/max)).toFixed(4));
-  };
-  onScroll();addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-
-  const items=[...document.querySelectorAll('[data-reveal]')];
-  function count(el){
-    if(el.dataset.done)return;el.dataset.done='1';
-    const target=parseFloat(el.dataset.count),dec=+(el.dataset.decimals||0);
-    const suffix=el.querySelector('small')?el.querySelector('small').outerHTML:'';
-    if(motionOff())return;
-    const start=performance.now(),dur=1300;
-    const step=now=>{
-      const t=motionOff()?1:Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,4);
-      el.innerHTML=(target*e).toFixed(dec)+suffix;
-      if(t<1)requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-  if(!('IntersectionObserver' in window)){items.forEach(i=>i.classList.add('in'));return;}
-  const io=new IntersectionObserver(entries=>{
-    for(const e of entries){
-      if(!e.isIntersecting)continue;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(count);
-      io.unobserve(e.target);
+      item.classList.add('in');
+      observer.unobserve(item);
     }
-  },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
-  items.forEach(i=>io.observe(i));
+  }, {threshold:.1, rootMargin:'0px 0px -5% 0px'});
+  items.forEach(item => observer.observe(item));
 })();

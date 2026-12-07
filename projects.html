@@ -188,9 +188,24 @@ button:disabled {opacity:.55;cursor:default;}
 .honors-complete {border-top:1px solid var(--line-2);padding-top:16px;}
 .honors-complete h4 {font-size:15px;}.honors-complete p,.honors-complete details {font-size:14px;}
 .method-grid,.tool-grid {margin:22px 0;}.about-layout>* {min-width:0;}
-.animated-exhibit[data-animating=true] .signal-route {stroke-dasharray:6 8;animation:archive-flow 3s linear infinite;}
-@keyframes archive-flow {to{stroke-dashoffset:-56;}}
-@media(prefers-reduced-motion:reduce){.animated-exhibit *{animation:none!important;}}
+@keyframes archive-panel-enter {
+  from {opacity:0;transform:translateY(-4px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion="on"] :is(.atlas-copy,.cap-panel > div) {
+    animation:archive-panel-enter 240ms ease-out;
+  }
+  html[data-motion="on"] .project-cover .animated-exhibit {
+    transition:transform 240ms ease-out;
+  }
+  html[data-motion="on"] .project-cover:focus-visible .animated-exhibit {
+    transform:translateY(-3px);
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-motion="on"] .project-cover:hover .animated-exhibit {transform:translateY(-3px);}
+}
 /* The native dialog traps focus and provides Escape/backdrop dismissal. */
 .evidence-viewer {width:min(1360px,96vw);max-width:96vw;height:92svh;max-height:95svh;overflow:hidden;padding:0;border:1px solid var(--line-bright);border-radius:22px;background:#0c1018;color:var(--ink);}
 .evidence-viewer[open]{display:flex;flex-direction:column;}
@@ -259,13 +274,13 @@ button:disabled {opacity:.55;cursor:default;}
 </header>
 <dialog class="site-menu" id="site-menu" aria-label="导航菜单">
   <div class="site-menu-head">Daniel<button class="site-menu-close" type="button" aria-label="关闭导航菜单" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-  <nav aria-label="移动导航">
+  <nav aria-label="移动导航"><div class="site-menu-items">
         <a href="index.html">首页</a>
         <a href="cases.html">主案例</a>
         <a href="projects.html" aria-current="page">作品档案</a>
         <a href="projects.html#capabilities">能力</a>
         <a href="projects.html#about">关于</a>
-  </nav>
+  </div></nav>
 </dialog>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap">
@@ -494,36 +509,6 @@ const portfolioData={"meta":{"title":"Daniel · AI应用与产品实践","date":
  let scrollQueued=false;
  function updateProgress(){document.querySelector('.back-top-new').hidden=scrollY<300;scrollQueued=false;}
  addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateProgress);}},{passive:true});addEventListener('resize',updateProgress);updateProgress();
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const motionPaused=()=>document.documentElement.dataset.motion==='off'||reduced.matches;
- // Animate visible schematics only during pointer or keyboard exploration.
- const exhibits=[...document.querySelectorAll('.animated-exhibit')];
- const visible=new Set();
- const updateExhibits=()=>{
-   for (const svg of exhibits) {
-     const card=svg.closest('.project-cover');
-     const hovered=matchMedia('(hover: hover)').matches&&card.matches(':hover');
-     const active=!motionPaused()&&!document.hidden&&visible.has(svg)&&(hovered||card.contains(document.activeElement));
-     svg.dataset.animating=String(active);
-   }
- };
- for (const svg of exhibits) {
-   const card=svg.closest('.project-cover');
-   for (const event of ['pointerenter','pointerleave','focusin','focusout']) card.addEventListener(event,()=>queueMicrotask(updateExhibits));
- }
- if ('IntersectionObserver' in window) {
-   const observer=new IntersectionObserver(entries=>{
-     for (const entry of entries) {
-       if (entry.isIntersecting) visible.add(entry.target);
-       else visible.delete(entry.target);
-     }
-     updateExhibits();
-   });
-   exhibits.forEach(svg=>observer.observe(svg));
- } else exhibits.forEach(svg=>visible.add(svg));
- document.addEventListener('site:motion',updateExhibits);
- document.addEventListener('visibilitychange',updateExhibits);
- updateExhibits();
 })();
 
 </script>
@@ -543,18 +528,20 @@ const portfolioData={"meta":{"title":"Daniel · AI应用与产品实践","date":
   stage.classList.remove('natural');size.setAttribute('aria-pressed','false');size.textContent='原始尺寸';stage.scrollTop=0;stage.scrollLeft=0;
  }
  document.querySelectorAll('a[data-evidence]').forEach(a=>a.addEventListener('click',event=>{
-  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!window.portfolioDialog)return;
   event.preventDefault();opener=a;current=[...document.querySelectorAll('a[data-evidence-group="'+a.dataset.evidenceGroup+'"]')];
-  display(current.indexOf(a));viewer.showModal();document.getElementById('viewer-close').focus();
+  display(current.indexOf(a));window.portfolioDialog.open(viewer);document.getElementById('viewer-close').focus();
  }));
- document.getElementById('viewer-close').addEventListener('click',()=>viewer.close());
+ const closeViewer=()=>window.portfolioDialog.close(viewer);
+ document.getElementById('viewer-close').addEventListener('click',closeViewer);
  viewer.addEventListener('close',()=>{image.removeAttribute('src');if(opener)opener.focus();});
  prev.addEventListener('click',()=>display(index-1));next.addEventListener('click',()=>display(index+1));
  size.addEventListener('click',()=>{const natural=stage.classList.toggle('natural');size.setAttribute('aria-pressed',String(natural));size.textContent=natural?'适应宽度':'原始尺寸';});
  viewer.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();if(index>0)display(index-1);}if(event.key==='ArrowRight'){event.preventDefault();if(index<current.length-1)display(index+1);}});
- viewer.addEventListener('click',event=>{if(event.target!==viewer)return;const b=viewer.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)viewer.close();});
+ viewer.addEventListener('click',event=>{if(event.target!==viewer)return;const b=viewer.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)closeViewer();});
 })();
 
-</script><script src="assets/js/site.js"></script>
+</script><script src="assets/js/vendor/motion-mini-15.0.1.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

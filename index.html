@@ -65,13 +65,13 @@
 .field-core-ring strong{font-size:21px;font-weight:600;letter-spacing:-.03em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
 .field-core-ring small{font:500 10px/1 var(--mono);letter-spacing:2.4px;color:var(--ice);margin-top:6px;opacity:.9}
 
-.field-status{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;background:rgba(5,8,14,.74);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:12px;white-space:nowrap;color:var(--ink-2)}
+.field-status{position:absolute;left:50%;transform:translateX(-50%);--rest-x:-50%;bottom:92px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;background:rgba(5,8,14,.74);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:12px;white-space:nowrap;color:var(--ink-2)}
 .field-status b{font-weight:500}
 .field-status b:last-child{color:var(--ice)}
 .field-status span{color:var(--muted);font-family:var(--mono);font-size:11px}
 
 .field-controls{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:rgba(4,7,13,.72);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.field-controls button{padding:9px 12px;border-radius:12px;text-align:left;color:var(--muted);transition:color .25s,background .3s,box-shadow .3s}
+.field-controls button{padding:9px 12px;border-radius:12px;text-align:left;color:var(--muted)}
 .field-controls button small{display:block;font:500 10px/1.5 var(--mono);letter-spacing:1.1px}
 .field-controls button span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
 .field-controls button:hover span{color:var(--ink)}
@@ -79,14 +79,13 @@
 .field-controls button[aria-pressed=true] small{color:var(--ice)}
 .field-controls button[aria-pressed=true] span{color:#fff}
 
-/* Capability Ticker */
-.marquee{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;overflow:hidden;background:rgba(255,255,255,.01);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 46s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{display:inline-flex;align-items:center;gap:48px;font:400 12.5px/1 var(--mono);letter-spacing:.8px;color:var(--muted);white-space:nowrap}
-.marquee-track span b{font-family:var(--sans);font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px}
-.marquee-track span:after{content:'/';color:rgba(255,255,255,.14)}
-@keyframes marquee{to{transform:translateX(-50%)}}
+/* A single stationary row that can be scrolled into view by touch or keyboard. */
+.capability-strip{margin-top:44px;padding:17px 0;border-block:1px solid var(--line);background:rgba(255,255,255,.01)}
+.capability-strip ul{display:flex;align-items:center;justify-content:space-between;gap:32px;list-style:none;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.capability-strip ul::-webkit-scrollbar{display:none}
+.capability-strip ul:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.capability-strip li{display:inline-flex;flex:none;gap:8px;align-items:baseline;white-space:nowrap;color:var(--muted);font-size:12.5px;line-height:1}
+.capability-strip li span{font:10px var(--mono);color:var(--dim)}
 
 /* ============ How I Build (Architectural Pillars) ============ */
 .build{padding:124px 0}
@@ -94,7 +93,6 @@
 
 .build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .build-card{padding:32px 30px 34px;overflow:hidden}
-.build-card:hover{transform:translateY(-4px);border-color:var(--line-2)}
 .build-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .build-top .num{font:500 10.5px/1 var(--mono);letter-spacing:1.8px;color:var(--muted)}
 .build-top .icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
@@ -111,8 +109,8 @@
 /* Bento Showcase Cards */
 .collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .project-cover{display:flex;flex-direction:column;padding:28px 28px 24px;border-radius:26px;overflow:hidden}
-.project-cover:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 36px 90px -36px rgba(0,0,0,.95)}
-.project-cover .glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(560px circle at var(--pointer-x,50%) var(--pointer-y,0%),var(--aura,rgba(132,236,231,.09)),transparent 50%);opacity:.7;transition:opacity .45s;pointer-events:none}
+.project-cover:hover{border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 36px 90px -36px rgba(0,0,0,.95)}
+.project-cover .glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(560px circle at 50% 0%,var(--aura,rgba(132,236,231,.09)),transparent 50%);opacity:.7;transition:opacity 200ms ease-out;pointer-events:none}
 .project-cover:hover .glow{opacity:1}
 .project-cover:nth-child(1){--aura:rgba(132,236,231,.11)}
 .project-cover:nth-child(2){--aura:rgba(134,239,172,.09)}
@@ -126,9 +124,10 @@
 /* Schematic Stage */
 .cover-stage{container-type:inline-size;position:relative;height:248px;display:grid;align-items:center;margin:16px 0 20px;border-radius:18px;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(255,255,255,.03),rgba(3,5,10,.65));border:1px solid rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 0 40px rgba(0,0,0,.45);overflow:hidden}
 .cover-stage:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 35%,transparent 85%);mask-image:radial-gradient(circle at 50% 50%,#000 35%,transparent 85%);pointer-events:none}
-.cover-arrow{position:absolute;right:14px;top:14px;z-index:2;width:34px;height:34px;display:grid;place-items:center;font-size:14px;border-radius:50%;color:var(--ink-2);background:rgba(8,12,20,.65);border:1px solid var(--line-2);transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
-.project-cover:hover .cover-arrow{transform:rotate(45deg);background:#fff;color:#04060b;border-color:#fff}
-.cover-visual{position:relative;z-index:1;width:100%;height:100%;display:grid;align-items:center;transition:transform .55s var(--ease)}
+.cover-arrow{position:absolute;right:14px;top:14px;z-index:2;width:34px;height:34px;display:grid;place-items:center;font-size:14px;border-radius:50%;color:var(--ink-2);background:rgba(8,12,20,.65);border:1px solid var(--line-2);transition:transform 200ms ease-out}
+.project-cover:hover .cover-arrow{background:#fff;color:#04060b;border-color:#fff}
+html[data-motion=on] .project-cover:hover .cover-arrow{transform:translate(2px,-2px)}
+.cover-visual{position:relative;z-index:1;width:100%;height:100%;display:grid;align-items:center}
 .cover-visual svg{display:block;width:100%;height:auto;max-height:236px;overflow:visible}
 
 .cover-caption{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
@@ -142,7 +141,7 @@
 /* Framed Evidence Artifact Preview */
 .artifact-frame{width:104px;height:66px}
 .cover-source-preview{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:20px}
-.project-cover:hover .artifact-frame img{transform:scale(1.07);filter:brightness(1)}
+html[data-motion=on] .project-cover:hover .artifact-frame img{transform:scale(1.025)}
 .artifact-meta{min-width:0;flex:1;padding-top:2px;border-top:1px solid var(--line);padding-top:12px}
 .cover-source-preview{border-top:1px solid var(--line);margin-top:20px}
 .artifact-meta{border-top:0;padding-top:0}
@@ -151,36 +150,22 @@
 .artifact-meta em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font:500 12px/1.4 var(--sans);color:var(--ice);margin-top:6px;opacity:.88}
 
 
-/* SVG Exhibit Motion */
-.fold-layer{transform-box:fill-box;transform-origin:center;transition:transform .82s cubic-bezier(.16,1,.3,1),opacity .6s}
-.matrix-panel{transition-delay:.06s}
-.rail-track,.course-track{transform-box:fill-box;transform-origin:center;transition:transform .82s cubic-bezier(.16,1,.3,1),opacity .6s}
-.rail-labels{transition:opacity .35s}
+/* Keep schematics legible as the link receives hover or keyboard focus. */
 .signal-route{stroke-dasharray:5 6}
-.project-cover[data-exploring=true] .signal-route{animation:route-flow .95s linear infinite}
-.project-cover[data-exploring=true] .cover-visual{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.03)}
-.project-cover[data-in-view=true] .cover-visual{animation:exhibit-arrival .7s var(--ease)}
-.project-cover[data-exploring=true] .matrix-card-1{transform:translate(148px,40px) rotate(6deg)}
-.project-cover[data-exploring=true] .matrix-card-2{transform:translate(176px,-24px) rotate(-5deg);transition-delay:.04s}
-.project-cover[data-exploring=true] .matrix-card-3{transform:translate(138px,-96px) rotate(3deg);transition-delay:.08s}
-.project-cover[data-exploring=true] .matrix-panel{transform:translate(-6px,6px) scale(.78);opacity:.48}
-.project-cover[data-exploring=true] .rail-track{transform:scale(.4,.68) rotate(-8deg);opacity:.45}
-.project-cover[data-exploring=true] .rail-chip-1{transform:translate(100px,52px)}
-.project-cover[data-exploring=true] .rail-chip-2{transform:translate(-80px,62px);transition-delay:.04s}
-.project-cover[data-exploring=true] .rail-chip-3{transform:translate(-26px,-14px);transition-delay:.08s}
-.project-cover[data-exploring=true] .rail-chip-4{transform:translate(128px,-42px);transition-delay:.12s}
-.project-cover[data-exploring=true] .rail-labels{opacity:0}
-.project-cover[data-exploring=true] .stair-1{transform:translate(86px,-26px)}
-.project-cover[data-exploring=true] .stair-2{transform:translate(-5px,28px);transition-delay:.06s}
-.project-cover[data-exploring=true] .stair-3{transform:translate(-92px,82px);transition-delay:.12s}
-.project-cover[data-exploring=true] .course-1{transform:translate(135px,-15px) rotate(-5deg)}
-.project-cover[data-exploring=true] .course-2{transform:translate(-12px,16px) rotate(3deg);transition-delay:.06s}
-.project-cover[data-exploring=true] .course-3{transform:translate(-155px,52px) rotate(8deg);transition-delay:.12s}
-.project-cover[data-exploring=true] .course-track{transform:scale(.56,.68);opacity:.42}
-@keyframes route-flow{to{stroke-dashoffset:-22}}
-@keyframes exhibit-arrival{0%{transform:translateY(10px) scale(.985)}100%{transform:translateY(0) scale(1)}}
+.cover-visual svg{transition:transform 220ms ease-out}
+@media(hover:hover) and (pointer:fine){
+  html[data-motion=on] .project-cover:hover .cover-visual svg{transform:translateY(-3px)}
+}
+html[data-motion=on] .project-cover:focus-visible .cover-visual svg{transform:translateY(-3px)}
 
 /* ============ Interactive Architecture Console (Pathways) ============ */
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=on] .mode-enter{animation:mode-enter 240ms ease-out}
+}
+@keyframes mode-enter{
+  from{opacity:0;transform:translate(var(--rest-x,0px),-6px)}
+  to{opacity:1;transform:translate(var(--rest-x,0px),0)}
+}
 .pathways{padding:40px 0 136px}
 .console{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,rgba(16,22,36,.72),rgba(7,10,18,.88))}
 .console-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);font:400 10.5px/1 var(--mono);color:var(--muted);letter-spacing:1.4px}
@@ -189,7 +174,7 @@
 .console-body{padding:48px 52px 44px}
 .pathway-head{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end;margin-bottom:40px}
 .path-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:18px;background:rgba(2,4,9,.65);border:1px solid var(--line);margin-bottom:42px}
-.path-tabs button{text-align:left;padding:13px 16px;border-radius:13px;color:var(--muted);transition:background .35s var(--ease),color .3s,box-shadow .35s}
+.path-tabs button{text-align:left;padding:13px 16px;border-radius:13px;color:var(--muted)}
 .path-tabs button small{display:block;font:500 10px/1.6 var(--mono);letter-spacing:1.2px}
 .path-tabs button span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:2px}
 .path-tabs button:hover span{color:var(--ink)}
@@ -212,14 +197,8 @@
 .flow-step:last-child strong{color:#fff}
 .flow-arrow{position:relative;display:grid;place-items:center;color:transparent;user-select:none}
 .flow-arrow:before{content:'';position:absolute;left:4px;right:4px;top:50%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(132,236,231,.45),rgba(255,255,255,.06))}
-.flow-arrow:after{content:'';position:absolute;top:calc(50% - 2.5px);left:4px;width:5px;height:5px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice);animation:beam 2.4s var(--ease) infinite}
-@keyframes beam{0%{left:4px;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
-[data-motion=off] .flow-arrow:after{animation:none;left:calc(50% - 2.5px)}
+.flow-arrow:after{content:'';position:absolute;top:calc(50% - 2.5px);left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice)}
 .path-note{font-size:12px;color:var(--muted);margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
-.path-flow.changed .flow-step{animation:flow-arrive .55s var(--ease) both}
-.path-flow.changed .flow-step:nth-child(3){animation-delay:.06s}
-.path-flow.changed .flow-step:nth-child(5){animation-delay:.12s}
-@keyframes flow-arrive{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ============ About ============ */
 .about-layout{display:grid;grid-template-columns:.96fr 1.04fr;gap:76px;align-items:start}
@@ -232,7 +211,6 @@
 
 .strengths{display:grid;gap:14px}
 .strength{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:28px 28px;border-radius:22px}
-.strength:hover{transform:translateX(5px);border-color:var(--line-2)}
 .strength>span{font:500 12px/1 var(--mono);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--ink-2);background:rgba(255,255,255,.04);border:1px solid var(--line-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 .strength h3{font-size:18px;font-weight:600;letter-spacing:-.015em;margin-bottom:7px;color:var(--ink)}
 .strength p{font-size:14px;line-height:1.85;color:var(--muted)}
@@ -286,7 +264,7 @@
   .project-cover{padding:22px 18px 20px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .cover-visual svg,.cover-arrow,.project-cover .glow{transition:none}
 }
 </style>
 <meta property="og:image" content="https://hanielbowlong.tech/assets/og-cover.png">
@@ -317,13 +295,13 @@
 </header>
 <dialog class="site-menu" id="site-menu" aria-label="导航菜单">
   <div class="site-menu-head">Daniel<button class="site-menu-close" type="button" aria-label="关闭导航菜单" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-  <nav aria-label="移动导航">
+  <nav aria-label="移动导航"><div class="site-menu-items">
         <a href="index.html" aria-current="page">首页</a>
         <a href="cases.html">主案例</a>
         <a href="projects.html">作品档案</a>
         <a href="projects.html#capabilities">能力</a>
         <a href="projects.html#about">关于</a>
-  </nav>
+  </div></nav>
 </dialog>
 
 <main id="top">
@@ -332,22 +310,22 @@
   <div class="wrap hero-layout">
     <div class="hero-copy">
       <p class="status-pill" data-reveal><span class="tag">SHANGHAI · 2026</span><span class="dot" aria-hidden="true"></span>三陶（上海） · AI 学科产品架构师</p>
-      <p class="signature" data-reveal style="--d:.05s"><span>APPLIED INTELLIGENCE</span><span>/</span><span class="serif-em">Human Context.</span></p>
-      <h1 id="hero-title" data-reveal style="--d:.1s"><span class="line-1">把 AI，</span><span class="line-2">接进真实工作。</span></h1>
-      <p class="hero-description" data-reveal style="--d:.16s">我是 <strong>Daniel</strong>，聚焦 AI 应用与产品交付。从真实任务出发，设计提示词、数据规则与产品流程，借助 AI 编程构建可用工具。</p>
-      <div class="hero-actions" data-reveal style="--d:.22s">
+      <p class="signature" data-reveal><span>APPLIED INTELLIGENCE</span><span>/</span><span class="serif-em">Human Context.</span></p>
+      <h1 id="hero-title" data-reveal><span class="line-1">把 AI，</span><span class="line-2">接进真实工作。</span></h1>
+      <p class="hero-description" data-reveal>我是 <strong>Daniel</strong>，聚焦 AI 应用与产品交付。从真实任务出发，设计提示词、数据规则与产品流程，借助 AI 编程构建可用工具。</p>
+      <div class="hero-actions" data-reveal>
         <a class="btn btn-primary" href="cases.html">先看三个主案例 <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="projects.html#atlas">查看全部 14 个项目</a>
       </div>
-      <div class="metrics" data-reveal style="--d:.28s">
-        <div class="metric"><b data-count="14">14</b><span>个项目</span></div>
-        <div class="metric"><b data-count="89">89</b><span>份问卷</span></div>
-        <div class="metric"><b data-count="4.38" data-decimals="2">4.38<small>/5</small></b><span>12 项体验综合评分</span></div>
-        <div class="metric"><b data-count="11">11<small>天</small></b><span>试卷分析首版</span></div>
+      <div class="metrics" data-reveal>
+        <div class="metric"><b>14</b><span>个项目</span></div>
+        <div class="metric"><b>89</b><span>份问卷</span></div>
+        <div class="metric"><b>4.38<small>/5</small></b><span>12 项体验综合评分</span></div>
+        <div class="metric"><b>11<small>天</small></b><span>试卷分析首版</span></div>
       </div>
     </div>
 
-    <div class="field-shell" data-reveal style="--d:.14s">
+    <div class="field-shell" data-reveal>
       <div class="field" id="intelligence-field">
         <div class="field-fallback" aria-hidden="true"></div>
         <!-- Precision Optical Reticle -->
@@ -379,11 +357,17 @@
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>01 <b>岗位访谈</b></span><span>02 <b>提示词迭代</b></span><span>03 <b>专家经验</b></span><span>04 <b>数据标准</b></span><span>05 <b>题号—知识库对应</b></span><span>06 <b>AI 辅助构建</b></span><span>07 <b>数据样板</b></span><span>08 <b>试用反馈</b></span>
-      <span>01 <b>岗位访谈</b></span><span>02 <b>提示词迭代</b></span><span>03 <b>专家经验</b></span><span>04 <b>数据标准</b></span><span>05 <b>题号—知识库对应</b></span><span>06 <b>AI 辅助构建</b></span><span>07 <b>数据样板</b></span><span>08 <b>试用反馈</b></span>
-    </div>
+  <div class="capability-strip">
+    <ul class="wrap" tabindex="0" aria-label="工作方法">
+      <li><span aria-hidden="true">01</span>岗位访谈</li>
+      <li><span aria-hidden="true">02</span>提示词迭代</li>
+      <li><span aria-hidden="true">03</span>专家经验</li>
+      <li><span aria-hidden="true">04</span>数据标准</li>
+      <li><span aria-hidden="true">05</span>题号—知识库对应</li>
+      <li><span aria-hidden="true">06</span>AI 辅助构建</li>
+      <li><span aria-hidden="true">07</span>数据样板</li>
+      <li><span aria-hidden="true">08</span>试用反馈</li>
+    </ul>
   </div>
 </section>
 
@@ -393,12 +377,12 @@
     <div class="build-head">
       <div>
         <p class="kicker" data-reveal><i></i>Methodology <em>/ Three-Stage Architecture</em></p>
-        <h2 class="section-title" id="build-title" data-reveal style="--d:.06s">三步，<span class="muted-line">把业务变成可用的 AI。</span></h2>
+        <h2 class="section-title" id="build-title" data-reveal>三步，<span class="muted-line">把业务变成可用的 AI。</span></h2>
       </div>
 
     </div>
     <div class="build-grid">
-      <article class="build-card spec-card" data-reveal style="--d:.04s">
+      <article class="build-card spec-card" data-reveal>
         <div class="build-top">
           <span class="num">PHASE 01</span>
           <div class="icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#84ece7" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><circle cx="11" cy="11" r="2" stroke="rgba(132,236,231,.45)"/></svg></div>
@@ -407,7 +391,7 @@
         <p>理解实际任务</p>
 
       </article>
-      <article class="build-card spec-card" data-reveal style="--d:.1s">
+      <article class="build-card spec-card" data-reveal>
         <div class="build-top">
           <span class="num">PHASE 02</span>
           <div class="icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 14v6M14 17h6"/></svg></div>
@@ -416,7 +400,7 @@
         <p>组织数据与流程</p>
 
       </article>
-      <article class="build-card spec-card" data-reveal style="--d:.16s">
+      <article class="build-card spec-card" data-reveal>
         <div class="build-top">
           <span class="num">PHASE 03</span>
           <div class="icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d5dcff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
@@ -435,18 +419,18 @@
     <div class="section-head">
       <div>
         <p class="kicker" data-reveal><i></i>Selected Works <em>/ 01—04</em></p>
-        <h2 class="section-title" id="selected-title" data-reveal style="--d:.06s">从业务问题，<br><span class="accent">到 AI 应用。</span></h2>
+        <h2 class="section-title" id="selected-title" data-reveal>从业务问题，<br><span class="accent">到 AI 应用。</span></h2>
       </div>
-      <div class="side" data-reveal style="--d:.12s">
+      <div class="side" data-reveal>
         <p class="section-lead">建议先读销售Skill、竞品平台与试卷推荐三个主案例：分别查看规则设计、独立搭建和协同交付。培训与全部项目继续保留。</p>
         <a class="link-arrow" href="cases.html">三个主案例 · 先看贡献与价值 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
 
     <div class="route" aria-label="三个主案例阅读顺序">
-      <a class="spec-card" href="cases.html#sales" data-reveal style="--d:.04s"><span class="idx">01</span><div><span class="tag">EXPERTISE</span><b>销售 Skill</b><small>规则路由与纠偏</small></div><em aria-hidden="true">↗</em></a>
-      <a class="spec-card" href="cases.html#competitor" data-reveal style="--d:.09s"><span class="idx">02</span><div><span class="tag">BUILD</span><b>竞品平台</b><small>独立构建与信息治理</small></div><em aria-hidden="true">↗</em></a>
-      <a class="spec-card" href="cases.html#exam" data-reveal style="--d:.14s"><span class="idx">03</span><div><span class="tag">DELIVERY</span><b>试卷与课程</b><small>产品取舍与协同交付</small></div><em aria-hidden="true">↗</em></a>
+      <a class="spec-card" href="cases.html#sales" data-reveal><span class="idx">01</span><div><span class="tag">EXPERTISE</span><b>销售 Skill</b><small>规则路由与纠偏</small></div><em aria-hidden="true">↗</em></a>
+      <a class="spec-card" href="cases.html#competitor" data-reveal><span class="idx">02</span><div><span class="tag">BUILD</span><b>竞品平台</b><small>独立构建与信息治理</small></div><em aria-hidden="true">↗</em></a>
+      <a class="spec-card" href="cases.html#exam" data-reveal><span class="idx">03</span><div><span class="tag">DELIVERY</span><b>试卷与课程</b><small>产品取舍与协同交付</small></div><em aria-hidden="true">↗</em></a>
     </div>
 
     <div class="collection-grid">
@@ -457,7 +441,7 @@
         <div class="cover-stage">
           <span class="cover-arrow" aria-hidden="true">↗</span>
           <div class="cover-visual">
-            <svg class="animated-exhibit" data-animating="false" viewBox="0 0 520 250" aria-hidden="true">
+            <svg viewBox="0 0 520 250" aria-hidden="true">
               <defs>
                 <linearGradient id="g-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19283a"/><stop offset="1" stop-color="#0d1522"/></linearGradient>
                 <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132030"/><stop offset="1" stop-color="#09101a"/></linearGradient>
@@ -492,13 +476,13 @@
       </a>
 
       <!-- Card 02 -->
-      <a class="project-cover spec-card" href="projects.html#sales-evidence" aria-describedby="sales-description sales-proof sales-source" aria-label="销冠 Skill 与销售教练，查看完整项目与真实材料" data-reveal style="--d:.08s">
+      <a class="project-cover spec-card" href="projects.html#sales-evidence" aria-describedby="sales-description sales-proof sales-source" aria-label="销冠 Skill 与销售教练，查看完整项目与真实材料" data-reveal>
         <div class="glow" aria-hidden="true"></div>
         <div class="cover-top"><span class="pill">02 · EXPERTISE</span><span class="meta">项目结构示意</span></div>
         <div class="cover-stage">
           <span class="cover-arrow" aria-hidden="true">↗</span>
           <div class="cover-visual">
-            <svg class="animated-exhibit" data-animating="false" viewBox="0 0 520 250" aria-hidden="true">
+            <svg viewBox="0 0 520 250" aria-hidden="true">
               <path class="rail-track" d="M86 64H416Q454 64 454 108T416 152H106Q70 152 70 193H428" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18" stroke-linecap="round"/>
               <path class="rail-track signal-route" d="M86 64H416Q454 64 454 108T416 152H106Q70 152 70 193H428" fill="none" stroke="#84ece7" stroke-width="1.5"/>
               <g class="fold-layer rail-chip-1"><circle cx="120" cy="64" r="22" fill="#0d1624" stroke="rgba(132,236,231,.55)" stroke-width="1.4"/><circle cx="120" cy="64" r="16" fill="rgba(132,236,231,.1)"/><text x="120" y="68" fill="#f5f7fb" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12">01</text></g>
@@ -529,7 +513,7 @@
         <div class="cover-stage">
           <span class="cover-arrow" aria-hidden="true">↗</span>
           <div class="cover-visual">
-            <svg class="animated-exhibit" data-animating="false" viewBox="0 0 520 250" aria-hidden="true">
+            <svg viewBox="0 0 520 250" aria-hidden="true">
               <defs>
                 <linearGradient id="st-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#222d46"/><stop offset="1" stop-color="#131b2e"/></linearGradient>
                 <linearGradient id="st-hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#293d5c"/><stop offset="1" stop-color="#192842"/></linearGradient>
@@ -553,13 +537,13 @@
       </a>
 
       <!-- Card 04 -->
-      <a class="project-cover spec-card" href="projects.html#exam-evidence" aria-describedby="exam-description exam-proof exam-source" aria-label="AI 试卷分析与课程推荐，查看完整项目与真实材料" data-reveal style="--d:.08s">
+      <a class="project-cover spec-card" href="projects.html#exam-evidence" aria-describedby="exam-description exam-proof exam-source" aria-label="AI 试卷分析与课程推荐，查看完整项目与真实材料" data-reveal>
         <div class="glow" aria-hidden="true"></div>
         <div class="cover-top"><span class="pill">04 · PRODUCT</span><span class="meta">项目结构示意</span></div>
         <div class="cover-stage">
           <span class="cover-arrow" aria-hidden="true">↗</span>
           <div class="cover-visual">
-            <svg class="animated-exhibit" data-animating="false" viewBox="0 0 520 250" aria-hidden="true">
+            <svg viewBox="0 0 520 250" aria-hidden="true">
               <path class="course-track signal-route" d="M48 162Q132 18 252 118Q372 218 470 68" fill="none" stroke="#84ece7" stroke-width="1.5"/>
               <g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M84 212V82M252 224V46M422 198V30"/></g>
               <g class="fold-layer course-1"><g transform="translate(36 102) rotate(-6)"><rect width="126" height="86" rx="10" fill="#101928" stroke="rgba(255,255,255,.22)"/><text x="14" y="24" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#84ece7">INPUT / 题号</text><path d="M14 38h74M14 47h92M14 56h52" stroke="rgba(255,255,255,.22)" stroke-linecap="round"/><text x="14" y="74" font-size="12" fill="#cfd8e4">保留真实作答依据</text></g></g>
@@ -635,18 +619,18 @@
   <div class="wrap about-layout">
     <div>
       <p class="kicker" data-reveal><i></i>Profile <em>/ Applied AI &amp; Product</em></p>
-      <h2 class="section-title" id="about-title" data-reveal style="--d:.06s">理解业务，<br><span class="accent">构建 AI 应用。</span></h2>
-      <p class="about-description" data-reveal style="--d:.12s">具备英国教育研究与教学背景，现任三陶（上海）AI学科产品架构师。工作聚焦企业AI应用：访谈岗位、设计规则与数据标准、构建业务工具，并协同教研与研发推进试用和迭代。</p>
-      <div class="creds" data-reveal style="--d:.18s">
+      <h2 class="section-title" id="about-title" data-reveal>理解业务，<br><span class="accent">构建 AI 应用。</span></h2>
+      <p class="about-description" data-reveal>具备英国教育研究与教学背景，现任三陶（上海）AI学科产品架构师。工作聚焦企业AI应用：访谈岗位、设计规则与数据标准、构建业务工具，并协同教研与研发推进试用和迭代。</p>
+      <div class="creds" data-reveal>
         <div class="cred spec-card"><i aria-hidden="true">◈</i><div><b>三陶（上海）</b><small>AI学科产品架构师</small></div></div>
         <div class="cred spec-card"><i aria-hidden="true">✦</i><div><b>University of Exeter</b><small>硕士 / 教育研究经历</small></div></div>
       </div>
-      <a class="link-arrow" href="projects.html#about" data-reveal style="--d:.22s">查看完整经历与能力依据 <span aria-hidden="true">↗</span></a>
+      <a class="link-arrow" href="projects.html#about" data-reveal>查看完整经历与能力依据 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="strengths">
-      <article class="strength spec-card" data-reveal style="--d:.05s"><span>01</span><div><h3>业务问题拆解</h3><p>通过岗位访谈、一线观察和真实任务，将需求拆成范围、角色、数据与规则。</p></div></article>
-      <article class="strength spec-card" data-reveal style="--d:.11s"><span>02</span><div><h3>AI 辅助构建</h3><p>开展提示词迭代、业务工具开发、原型与脚本实践，把真实材料中的例外转成程序规则。</p></div></article>
-      <article class="strength spec-card" data-reveal style="--d:.17s"><span>03</span><div><h3>协同交付与迭代</h3><p>用PRD、样板和版本范围衔接业务与研发，跟进测试、试用反馈和后续迭代。</p></div></article>
+      <article class="strength spec-card" data-reveal><span>01</span><div><h3>业务问题拆解</h3><p>通过岗位访谈、一线观察和真实任务，将需求拆成范围、角色、数据与规则。</p></div></article>
+      <article class="strength spec-card" data-reveal><span>02</span><div><h3>AI 辅助构建</h3><p>开展提示词迭代、业务工具开发、原型与脚本实践，把真实材料中的例外转成程序规则。</p></div></article>
+      <article class="strength spec-card" data-reveal><span>03</span><div><h3>协同交付与迭代</h3><p>用PRD、样板和版本范围衔接业务与研发，跟进测试、试用反馈和后续迭代。</p></div></article>
     </div>
   </div>
 </section>
@@ -695,17 +679,20 @@ const homeData={
   const field=document.getElementById('intelligence-field');
   const canvas=document.getElementById('intelligence-canvas');
   const paths=homeData.paths,cases=homeData.cases;
-  const exhibits=[...document.querySelectorAll('.animated-exhibit')];
-  const visibility=new Map(exhibits.map(s=>[s,false])),over=new Map(exhibits.map(s=>[s,false]));
-  let mode=0,previousMode=0,mix=1;
+  let mode=0,previousMode=0,mix=1,modeStarted=0;
+  let lastOutput;
+  const modeDuration=240;
   let ctx=null,frame=0,last=0,elapsed=0,visible=true,activeUntil=0;
   const frameInterval=1000/30;
   let width=600,height=600,targetX=0,targetY=0,pointerX=0,pointerY=0;
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 
-  function selectMode(index){
-    index=clamp(index,0,3);
-    if(index!==mode){previousMode=mode;mode=index;mix=motionOff()?1:0;}
+  function selectMode(index,button){
+    if(index===mode)return;
+    previousMode=mode;
+    mode=index;
+    modeStarted=performance.now();
+    mix=motionOff()?1:0;
     const p=paths[index];
     document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===index)));
     document.getElementById('field-input').textContent=p.sequence[0];
@@ -716,21 +703,29 @@ const homeData={
     document.getElementById('path-description').textContent=p.description;
     document.getElementById('path-link').href='projects.html#'+cases[index].anchor;
     const flow=document.getElementById('path-flow');
-    flow.classList.remove('changed');
     flow.querySelectorAll('.flow-step strong').forEach((node,i)=>node.textContent=p.sequence[i]);
-    requestAnimationFrame(()=>flow.classList.add('changed'));
+    lastOutput?.classList.remove('mode-enter');
+    if(!motionOff()){
+      const output=button.closest('.field-controls')
+        ? field.querySelector('.field-status')
+        : document.querySelector('.path-output');
+      // Flush only the animation name to restart when switching the same panel rapidly.
+      if(output===lastOutput)void getComputedStyle(output).animationName;
+      output.classList.add('mode-enter');
+      lastOutput=output;
+    }
     if(motionOff() && visible && !document.hidden)paint();
     wake();
   }
 
   document.querySelectorAll('[data-mode]').forEach(button=>{
-    button.addEventListener('click',()=>selectMode(Number(button.dataset.mode)));
+    button.addEventListener('click',()=>selectMode(Number(button.dataset.mode),button));
     button.addEventListener('keydown',event=>{
       if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
       event.preventDefault();
       const focusedMode=Number(button.dataset.mode);
       const next=event.key==='Home'?0:event.key==='End'?3:(focusedMode+(event.key==='ArrowRight'?1:3))%4;
-      selectMode(next);
+      selectMode(next,button);
       button.parentElement.querySelector('[data-mode="'+next+'"]').focus();
     });
   });
@@ -748,7 +743,7 @@ const homeData={
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function wake(){
-    activeUntil=performance.now()+8000;
+    activeUntil=performance.now()+2400;
     sync();
   }
   function tick(now){
@@ -760,8 +755,8 @@ const homeData={
       elapsed+=dt;
       pointerX+=(targetX-pointerX)*Math.min(1,dt*6);
       pointerY+=(targetY-pointerY)*Math.min(1,dt*6);
-      mix=Math.min(1,mix+(1-mix)*(1-Math.exp(-dt*5.2)));
-      if(mix>.999)mix=1;
+      const progress=clamp((now-modeStarted)/modeDuration,0,1);
+      mix=1-Math.pow(1-progress,3);
       paint();
     }
     frame=requestAnimationFrame(tick);
@@ -865,47 +860,24 @@ const homeData={
   field.addEventListener('pointerleave',()=>{targetX=0;targetY=0;wake();});
   function updateMotion(){
     mix=1;
-    exhibitSync();
+    modeStarted=0;
+    lastOutput?.classList.remove('mode-enter');
     if(motionOff() && visible && !document.hidden)paint();
     wake();
   }
   document.addEventListener('site:motion',updateMotion);
   reduced.addEventListener('change',updateMotion);
-  document.addEventListener('visibilitychange',()=>{exhibitSync();wake();});
+  document.addEventListener('visibilitychange',wake);
   if('IntersectionObserver' in window){
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake();},{rootMargin:'60px'}).observe(field);
   }
 
-  function exhibitSync(){
-    for(const svg of exhibits){
-      const cover=svg.closest('.project-cover');
-      const allowed=!motionOff()&&!document.hidden&&visibility.get(svg)&&(over.get(svg)||cover.contains(document.activeElement));
-      svg.dataset.animating=String(!!allowed);cover.dataset.exploring=String(!!allowed);
-    }
-  }
-  for(const svg of exhibits){
-    const cover=svg.closest('.project-cover');
-    cover.addEventListener('pointerenter',()=>{over.set(svg,true);exhibitSync();});
-    cover.addEventListener('pointerleave',()=>{over.set(svg,false);exhibitSync();});
-    cover.addEventListener('focusin',exhibitSync);
-    cover.addEventListener('focusout',()=>queueMicrotask(exhibitSync));
-  }
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        visibility.set(entry.target,entry.isIntersecting);
-        entry.target.closest('.project-cover').dataset.inView=String(entry.isIntersecting);
-      }
-      exhibitSync();
-    },{threshold:.18});
-    exhibits.forEach(svg=>observer.observe(svg));
-  }
-
-  selectMode(0);
+  wake();
 })();
 
 </script>
 
+<script src="assets/js/vendor/motion-mini-15.0.1.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

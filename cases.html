@@ -46,7 +46,16 @@
 .cases-page summary::-webkit-details-marker { display: none; }
 .cases-page .toggle-icon { display: grid; place-items: center; flex: 0 0 26px; height: 26px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--ice); font: 18px/1 var(--mono); }
 .cases-page details[open] .toggle-icon { transform: rotate(45deg); }
-@media (prefers-reduced-motion:no-preference) { .cases-page .toggle-icon { transition: transform .24s var(--ease); } }
+@keyframes case-panel-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .cases-page .toggle-icon { transition: transform 240ms var(--ease); }
+  html:not([data-motion="off"]) .cases-page details[open] .implementation-body {
+    animation: case-panel-enter 240ms var(--ease);
+  }
+}
 .cases-page .implementation-body { padding: 0 21px 20px; }
 .cases-page .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
 .cases-page .flow > div { padding: 12px; background: #ffffff08; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
@@ -120,13 +129,13 @@
 </header>
 <dialog class="site-menu" id="site-menu" aria-label="导航菜单">
   <div class="site-menu-head">Daniel<button class="site-menu-close" type="button" aria-label="关闭导航菜单" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-  <nav aria-label="移动导航">
+  <nav aria-label="移动导航"><div class="site-menu-items">
         <a href="index.html">首页</a>
         <a href="cases.html" aria-current="page">主案例</a>
         <a href="projects.html">作品档案</a>
         <a href="projects.html#capabilities">能力</a>
         <a href="projects.html#about">关于</a>
-  </nav>
+  </div></nav>
 </dialog>
 <main class="wrap cases-page" id="top">
 <section class="intro">
@@ -318,6 +327,11 @@
   });
 
   if (typeof dialog.showModal !== 'function') return;
+  function closePreview() {
+    if (window.portfolioDialog) window.portfolioDialog.close(dialog);
+    else dialog.close();
+  }
+
   page.querySelectorAll('.artifact-frame').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -326,17 +340,19 @@
       title.textContent = link.closest('figure').querySelector('figcaption b').textContent;
       preview.src = link.href;
       preview.alt = image.alt;
-      dialog.showModal();
+      if (window.portfolioDialog) window.portfolioDialog.open(dialog);
+      else dialog.showModal();
     });
   });
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.close').addEventListener('click', closePreview);
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        event.clientY < rect.top || event.clientY > rect.bottom) closePreview();
   });
 })();
 </script>
+<script src="assets/js/vendor/motion-mini-15.0.1.js"></script>
 <script src="assets/js/site.js"></script>
 </body></html>
