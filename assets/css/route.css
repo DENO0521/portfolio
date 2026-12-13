@@ -1,0 +1,78 @@
+/* The two UK chapters share one region of the illustrated panorama. */
+.route-atlas {--route-ink:#1748bf;--route-rule:#d6d6ce;--route-paper:#fcfbf7;padding:clamp(48px,5vw,78px) 0;color:#171815;background:#fff}
+.route-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:16px 30px;margin-bottom:clamp(20px,2.8vw,43px)}
+.route-brow {display:flex;align-items:center;gap:11px;color:#5b5b52;font:550 12px/1.35 var(--sans);letter-spacing:.14em}
+.route-brow::before {content:"";width:27px;border-top:1px solid currentColor;transform:rotate(-3deg)}
+.route-heading h2 {font:600 clamp(30px,3.8vw,57px)/1.35 var(--serif);letter-spacing:-.045em;margin:9px 0 0;color:#161716}
+.route-heading h2 span {white-space:nowrap;position:relative}
+.route-heading h2 span::after {content:"";position:absolute;left:1%;right:1%;bottom:-.06em;height:.1em;border-bottom:2px solid var(--route-ink);border-radius:50%;transform:rotate(-1.3deg)}
+.route-all,.route-record>a {display:inline-flex;align-items:center;gap:8px;min-height:40px;font:550 14px/1.5 var(--sans);color:var(--route-ink)}
+.route-all {white-space:nowrap;color:#33352e}
+.route-all:hover,.route-record>a:hover {text-decoration:underline;text-underline-offset:4px}
+.route-layout {display:grid;align-items:stretch;grid-template-columns:minmax(0,1.98fr) minmax(270px,.85fr);gap:clamp(22px,3.5vw,54px);border-top:1px solid #999a92}
+.route-chart {align-self:center;width:100%;min-width:0}
+.route-atlas .route-landscape {z-index:0;position:relative;overflow:hidden;margin:0;isolation:isolate}
+.route-paper {position:relative;transform:translateX(0);transform-origin:top left}
+.route-atlas .route-paper img {filter:none;display:block;width:100%;height:auto}
+.route-inscription {position:absolute;min-height:38px;z-index:1;white-space:nowrap;color:#767975;font:italic 500 clamp(17px,1.95vw,30px)/1 Georgia,"Times New Roman",serif;transform:rotate(-6deg);text-shadow:0 1px white}
+.route-inscription::after {content:"";position:absolute;left:.2em;top:1.15em;width:.47em;height:.47em;border:1px solid currentColor;border-radius:51% 42% 48% 46%;transform:rotate(-12deg)}
+.route-uk {left:19%;top:10%}.route-cn {left:73%;top:5%;transform:rotate(5deg)}
+.route-atlas:is([data-active=research],[data-active=teaching]) .route-uk,.route-atlas[data-active=shanghai] .route-cn {color:var(--route-ink)}
+.route-atlas:is([data-active=research],[data-active=teaching]) .route-uk::after,.route-atlas[data-active=shanghai] .route-cn::after {background:var(--route-ink);box-shadow:0 0 0 3px white,0 0 0 4px var(--route-ink)}
+.route-inscription:hover {text-decoration:underline;text-underline-offset:.13em}
+.route-grain {position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 47%,white 95%);opacity:0}
+.route-atlas:is([data-active=research],[data-active=teaching]) .route-grain {opacity:.4}
+.route-years {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #bcbdba;margin:3px 0 0}
+.route-years a {display:grid;align-content:start;justify-items:start;gap:5px;position:relative;min-height:65px;padding:11px 5px 0 0;color:#333630}
+.route-years a::before {content:"";position:absolute;width:7px;height:7px;left:3px;top:-4px;background:white;border:1px solid #7d7f76;border-radius:50%}
+.route-years time {font:italic clamp(22px,2.25vw,34px)/1.03 Georgia,serif;letter-spacing:-.055em}
+.route-years time span {font:500 11px/1 var(--sans);letter-spacing:0}
+.route-years a>span {font-size:13px;font-weight:550}
+.route-years a[aria-selected=true] {color:var(--route-ink)}
+.route-years a[aria-selected=true]::before {background:var(--route-ink);border-color:var(--route-ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--route-ink)}
+.route-notes {min-width:0;border-left:1px solid var(--route-rule);padding:clamp(20px,2.4vw,36px) 0 0 clamp(20px,2.5vw,39px)}
+.route-record {scroll-margin-top:105px}
+.route-record[hidden] {display:none}
+.route-record+.route-record:not([hidden]) {margin-top:22px}
+.route-atlas[data-active] .route-record {margin:0}
+.route-place {color:var(--route-ink);font:550 12px/1.5 var(--sans);letter-spacing:.06em}
+.route-record h3 {font:600 clamp(22px,1.92vw,29px)/1.32 var(--serif);letter-spacing:-.025em;margin:7px 0}
+.route-period {display:flex;align-items:center;gap:8px;color:#585b55;font:500 12px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+.route-period span {font:500 11px/1.45 var(--sans);padding-left:8px;border-left:1px solid #bdbeb5}
+.route-prose {font-size:15px;line-height:1.82;color:#343630;margin:15px 0 9px}
+.route-quantity {display:flex;align-items:baseline;gap:11px;color:#4a4c44;font-size:12px;margin:8px 0 1px}
+.route-quantity strong {color:var(--route-ink);font:italic 500 27px/1.25 Georgia,serif}.route-quantity strong span {font:550 11px/1 var(--sans);margin-left:3px}
+.route-atlas :is(a,[tabindex=0]):focus-visible {outline:2px solid var(--route-ink);outline-offset:3px}
+@media(max-width:810px){
+  .route-layout {grid-template-columns:1fr;gap:16px}
+  .route-notes {border-left:0;border-top:1px solid var(--route-rule);padding:18px 0 0}
+  .route-quantity {display:inline-flex;margin-right:20px}
+}
+@media(max-width:600px){
+  .route-atlas {padding:38px 0}
+  .route-heading {display:grid;gap:7px;margin-bottom:8px}
+  .route-heading h2 {font-size:clamp(24px,6.8vw,34px);margin-top:6px}
+  .route-all {justify-self:start;min-height:33px;font-size:12px}
+  .route-layout {gap:14px}
+  .route-atlas .route-landscape {margin-inline:calc(-1 * (100vw - 100%) / 2)}
+  .route-paper {width:136%}
+  .route-atlas[data-active=shanghai] .route-paper {transform:translateX(-26.1%)}
+  .route-atlas[data-active=teaching] .route-paper {transform:translateX(-4%)}
+  .route-atlas[data-active=shanghai] .route-uk {left:29%}
+  .route-atlas:is([data-active=research],[data-active=teaching]) .route-cn {left:55%}
+  .route-atlas:not([data-active]) .route-paper {width:100%}
+  .route-inscription {font-size:19px}.route-cn {left:73%}
+  .route-years {margin-top:4px}.route-years a {min-height:60px;padding-top:10px}
+  .route-years a>span {font-size:12px}
+  .route-prose {font-size:14px;line-height:1.73;margin:9px 0 5px}
+  .route-record h3 {margin:4px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=on] .route-landscape.opened .route-inscription::after {animation:route-pin-in 200ms ease-out 650ms backwards}
+  html[data-motion=on] .route-grain {transition:opacity 200ms ease-out}
+  html[data-motion=on] .route-paper {transition:transform 260ms cubic-bezier(.2,.7,.3,1)}
+  html[data-motion=on] .route-atlas[data-active] .route-record:not([hidden]) {animation:route-note-in 200ms ease-out}
+}
+@keyframes route-note-in {from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes route-pin-in {from{opacity:.35;transform:translateY(-3px) rotate(-12deg)}to{opacity:1;transform:translateY(0) rotate(-12deg)}}

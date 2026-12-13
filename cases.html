@@ -1,358 +1,295 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030407"><title>Daniel — 三个主案例</title><meta name="description" content="Daniel的三个主案例：销售Skill、竞品平台、试卷与课程。查看业务问题、个人贡献、交付价值与实现思路。"><link rel="stylesheet" href="assets/css/site.css">
-<style id="cases-layout">
-/* Cases: typography and spacing follow the shared site shell. */
-.cases-page { padding-top: clamp(108px, 10.5vw, 156px); padding-bottom: 60px; }
-.cases-page :is(.intro, .case-layout, .case-top, .read-path, .tech-copy) > * { min-width: 0; }
-.cases-page .intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 7vw, 100px); align-items: end; }
-.cases-page h1, .cases-page h2 { font-weight: 600; text-wrap: balance; }
-.cases-page .intro h1 { width: fit-content; margin: 20px 0; font-size: clamp(44px, 5.3vw, 74px); line-height: 1.13; letter-spacing: -.055em; }
-.cases-page :is(.intro h1, .case-top h2) { background: var(--metal); background-clip: text; color: transparent; }
-.cases-page .intro h1 span { background: var(--accent-grad); background-clip: text; color: transparent; }
-.cases-page .lead { max-width: 35em; color: var(--ink-2); font-size: 16px; line-height: 1.85; }
-.cases-page .intro-side { padding: clamp(22px, 2.5vw, 36px); }
-.cases-page .intro-side strong { display: block; font-size: clamp(17px, 1.55vw, 22px); line-height: 1.5; text-wrap: balance; font-weight: 550; }
-.cases-page .intro-side strong span { display: inline-block; }
-.cases-page .intro-side p { margin: 13px 0 18px; font-size: 15px; color: var(--muted); line-height: 1.85; }
-.cases-page .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.cases-page :is(.jump a, .proof-link, .archive-note a) { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 550; color: var(--ice); }
-.cases-page :is(.jump a, .proof-link, .archive-note a):hover { text-decoration: underline; text-underline-offset: .3em; }
-.cases-page .read-path { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 38px 0 0; }
-.cases-page .read-path a { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 18px; }
-.cases-page .read-path b { font-size: 15px; color: var(--ink); }
-.cases-page .read-path small { line-height: 1.55; }
-.cases-page .read-path em { color: var(--muted); }
-.cases-page .case { margin-top: clamp(44px, 5vw, 80px); border-top: 1px solid var(--line-2); padding-top: clamp(34px, 3.8vw, 58px); }
-.cases-page .case-top { display: flex; gap: clamp(14px, 2.6vw, 36px); align-items: start; margin-bottom: 30px; }
-.cases-page .case-index { flex: 0 0 auto; padding-top: 1px; color: var(--muted); font: 400 clamp(29px, 3.6vw, 52px)/1.1 var(--mono); letter-spacing: -.08em; }
-.cases-page .case-top h2 { margin: 6px 0 8px; width: fit-content; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.22; letter-spacing: -.045em; }
-.cases-page .case-top p:last-child { color: var(--muted); font-size: 15px; line-height: 1.7; }
-.cases-page .case-layout { display: grid; grid-template-columns: 1.16fr 1fr; gap: clamp(22px, 2.7vw, 42px); align-items: start; }
-.cases-page .case-copy dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-.cases-page .case-copy dl > div { padding: clamp(16px, 1.5vw, 24px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-.cases-page .case-copy dt { font: 500 13px/1.5 var(--mono); color: var(--muted); }
-.cases-page .case-copy dd { margin: 9px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
-.cases-page .case-copy .value dt { color: var(--ice); }
-.cases-page figure { margin: 0; }
-.cases-page .artifact-frame { display: grid; place-items: center; width: 100%; height: auto; min-height: 170px; padding: 32px 12px 12px; border-radius: 18px; cursor: zoom-in; }
-.cases-page .artifact-frame::before { width: 5px; height: 5px; left: 16px; top: 13px; box-shadow: 9px 0 0 #ffffff35,18px 0 0 #ffffff24; }
-.cases-page .artifact-frame img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; filter: none; }
-.cases-page .portrait .artifact-frame img { height: 360px; }
-.cases-page .expand-icon { position: absolute; right: 12px; top: 4px; display: grid; place-items: center; height: 22px; color: var(--ink-2); }
-.cases-page figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.75; }
-.cases-page figcaption b { display: block; color: var(--ink-2); margin-bottom: 4px; font-weight: 550; }
-.cases-page .implementation { margin-top: 24px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); }
-.cases-page summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 21px; font-size: 15px; font-weight: 550; cursor: pointer; list-style: none; }
-.cases-page summary:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: inherit; }
-.cases-page summary::-webkit-details-marker { display: none; }
-.cases-page .toggle-icon { display: grid; place-items: center; flex: 0 0 26px; height: 26px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--ice); font: 18px/1 var(--mono); }
-.cases-page details[open] .toggle-icon { transform: rotate(45deg); }
-@keyframes case-panel-enter {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .cases-page .toggle-icon { transition: transform 240ms var(--ease); }
-  html:not([data-motion="off"]) .cases-page details[open] .implementation-body {
-    animation: case-panel-enter 240ms var(--ease);
-  }
-}
-.cases-page .implementation-body { padding: 0 21px 20px; }
-.cases-page .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
-.cases-page .flow > div { padding: 12px; background: #ffffff08; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
-.cases-page .flow span { color: var(--muted); text-align: center; }
-.cases-page .tech-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.cases-page .tech-copy h3 { font-size: 14px; font-weight: 550; color: var(--ink-2); margin-bottom: 5px; }
-.cases-page .tech-copy p, .cases-page .stack { font-size: 14px; line-height: 1.8; color: var(--muted); }
-.cases-page .stack { margin-top: 14px; font-size: 13px; }
-.cases-page .boundary { margin: 20px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid #718a93; font-size: 13px; line-height: 1.85; color: var(--muted); }
-.cases-page .boundary strong { color: var(--ink-2); margin-right: .85em; font-weight: 550; }
-.cases-page .archive-note { margin: clamp(44px, 6vw, 86px) 0 0; padding: clamp(22px, 3vw, 36px); }
-.cases-page .archive-note h2 { margin-bottom: 8px; color: var(--ink); font-size: clamp(22px, 2vw, 30px); letter-spacing: -.03em; }
-.cases-page .archive-note p { max-width: 52em; font-size: 14px; line-height: 1.8; }
-.case-lightbox { width: fit-content; max-width: 94vw; max-height: 91dvh; margin: auto; padding: 16px; color: var(--ink); background: #0c0f17; border: 1px solid var(--line-2); border-radius: 20px; }
-.case-lightbox::backdrop { background: rgba(3,4,7,.88); backdrop-filter: blur(8px); }
-.case-lightbox .viewer-tools { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
-.case-lightbox .viewer-tools h2 { font-size: 15px; font-weight: 550; }
-.case-lightbox .close { font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; min-height: 40px; padding: 0 14px; }
-.case-lightbox img { width: auto; height: auto; max-width: 100%; max-height: min(74dvh, 1000px); object-fit: contain; margin: auto; }
-@media (max-width: 999px) {
-  .cases-page .intro { gap: 28px; }
-  .cases-page .case-layout { grid-template-columns: 1fr; }
-  .cases-page .artifact { width: min(100%, 700px); }
-}
-@media (max-width: 760px) {
-  .cases-page { padding-top: 102px; padding-bottom: 40px; }
-  .cases-page .intro { grid-template-columns: 1fr; gap: 24px; }
-  .cases-page .lead { font-size: 15px; }
-  .cases-page .intro h1 { margin: 14px 0 16px; }
-  .cases-page .intro-side { padding: 20px; }
-  .cases-page .read-path { grid-template-columns: 1fr; gap: 8px; margin-top: 24px; }
-  .cases-page .read-path a { padding: 12px 16px; }
-  .cases-page .case-top { margin-bottom: 20px; }
-  .cases-page .case-top h2 { font-size: clamp(26px, 5.4vw, 34px); }
-  .cases-page .tech-copy { grid-template-columns: 1fr; gap: 16px; }
-  .cases-page .archive-note { display: grid; gap: 8px; }
-  .cases-page .flow { grid-template-columns: 1fr; gap: 3px; }
-  .cases-page .flow span { transform: rotate(90deg); }
-}
-@media (max-width: 550px) {
-  .cases-page .case-copy dl { grid-template-columns: 1fr; gap: 8px; }
-  .cases-page .artifact-frame { min-height: 0; }
-}
-</style><link rel="canonical" href="https://hanielbowlong.tech/cases.html"><meta property="og:site_name" content="Daniel · AI应用与产品交付"><meta property="og:type" content="website"><meta property="og:url" content="https://hanielbowlong.tech/cases.html">
-<meta property="og:title" content="Daniel — 三个主案例">
-<meta property="og:description" content="Daniel的三个主案例：销售Skill、竞品平台、试卷与课程。查看业务问题、个人贡献、交付价值与实现思路。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>代表案例 · 张晗 Daniel</title><meta name="description" content="张晗的三个代表案例。对照脱敏通话和历史报告，查看竞品情报平台和试卷分析的原始材料、产品取舍与个人分工。"><link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="preload" as="image" href="assets/evidence/a1-action.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/interview.css">
+<link rel="stylesheet" href="assets/css/inspect.css">
+<link rel="stylesheet" href="assets/css/casebook.css">
+<link rel="canonical" href="https://hanielbowlong.tech/cases.html"><meta property="og:site_name" content="Daniel · AI应用与产品交付"><meta property="og:type" content="website"><meta property="og:url" content="https://hanielbowlong.tech/cases.html">
+<meta property="og:title" content="代表案例 · 张晗 Daniel">
+<meta property="og:description" content="张晗的三个代表案例。对照脱敏通话和历史报告，查看竞品情报平台和试卷分析的原始材料、产品取舍与个人分工。">
 <meta property="og:image" content="https://hanielbowlong.tech/assets/og-cover.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Daniel 的 AI 应用与产品交付作品集">
+<meta property="og:image:alt" content="张晗 Daniel · AI 应用产品经理作品集">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hanielbowlong.tech/assets/og-cover.png">
 </head><body>
 <script>document.documentElement.classList.add('js')</script>
 <div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
-<div class="ambient" aria-hidden="true"><div class="crown"></div><div class="beams"></div><div class="grid"></div><div class="grain"></div></div>
 <a class="skip" href="#sales">跳至主案例</a>
 <header class="site-nav" id="nav">
   <div class="site-nav-inner">
-    <a class="site-brand" href="index.html" aria-label="Daniel，返回首页"><span class="site-brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fffe"/><stop offset=".5" stop-color="#84ece7"/><stop offset="1" stop-color="#9aa6ff"/></linearGradient></defs><path d="M7 11h18M7 21h18M11 7v18M21 7v18" stroke="url(#bm)" stroke-width="2.4" fill="none"/></svg></span>Daniel<small>APPLIED AI<br>PRODUCT &amp; DELIVERY</small></a>
+    <a class="site-brand" href="index.html#desk" aria-label="Daniel’s Desk，探索工作台"><svg class="site-brand-mark" viewBox="0 0 44 37" aria-hidden="true"><path d="M10.2 3H24c12.4 0 19.2 6.2 17.4 15.3C39.5 28.1 31.9 34 20.5 34H9.7l2.2-6.6h9.8c6.1 0 10.9-3.1 12-9 1-5.5-2.7-8.8-10-8.8H8zM6.9 13.2h7.4L7.5 34H.1z"/></svg><span>Daniel<span class="brand-tail">’s Desk</span></span></a>
     <nav class="site-links" aria-label="主要导航">
         <a href="index.html">首页</a>
-        <a href="cases.html" aria-current="page">主案例</a>
-        <a href="projects.html">作品档案</a>
-        <a href="projects.html#capabilities">能力</a>
-        <a href="projects.html#about">关于</a>
+        <a href="cases.html" aria-current="page">代表案例</a>
+        <a href="projects.html">项目档案</a>
+        <a href="projects.html#capabilities">专业能力</a>
+        <a href="projects.html#about">个人经历</a>
     </nav>
-    <a class="site-cta-link" href="#contact">联系我</a>
+    <a href="projects.html#capabilities" class="job-compare" data-interview="job">对照岗位</a>
     <button class="site-motion" type="button" id="site-motion" aria-label="暂停动效" aria-pressed="false">Ⅱ</button>
+    <a class="site-cta-link" href="#contact" data-interview="contact">邀请面试<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <button class="site-menu-open" id="site-menu-open" type="button" aria-label="打开导航菜单" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
 <dialog class="site-menu" id="site-menu" aria-label="导航菜单">
-  <div class="site-menu-head">Daniel<button class="site-menu-close" type="button" aria-label="关闭导航菜单" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+  <div class="site-menu-head">Daniel Zhang<button class="site-menu-close" type="button" aria-label="关闭导航菜单" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <nav aria-label="移动导航"><div class="site-menu-items">
         <a href="index.html">首页</a>
-        <a href="cases.html" aria-current="page">主案例</a>
-        <a href="projects.html">作品档案</a>
-        <a href="projects.html#capabilities">能力</a>
-        <a href="projects.html#about">关于</a>
+        <a href="cases.html" aria-current="page">代表案例</a>
+        <a href="projects.html">项目档案</a>
+        <a href="projects.html#capabilities">专业能力</a>
+        <a href="projects.html#about">个人经历</a>
   </div></nav>
 </dialog>
 <main class="wrap cases-page" id="top">
-<section class="intro">
-<div>
-<p class="kicker"><i aria-hidden="true"></i>SELECTED WORK / DANIEL</p>
-<h1>AI 应用，<br><span>从业务到交付。</span></h1>
-<p class="lead">从专家经验、竞品资料和教育产品出发，完成规则设计、应用构建与跨团队交付。先看三个案例，再按需要查阅原始材料。</p></div>
-<div class="intro-side spec-card"><strong><span>AI 应用产品</span> · <span>业务分析</span> · <span>解决方案交付</span></strong>
-<p>现任三陶（上海）AI学科产品架构师。英国埃克塞特大学硕士；具有英国全职教学助理与兼职研究助理经历，能够将访谈、资料分析和业务反馈转成产品规则与交付安排。</p>
-<div class="jump"><a href="projects.html#about">经历与能力 ↗</a><a href="mailto:994415182@qq.com">联系 Daniel ↗</a></div></div>
+<nav class="read-path" aria-label="案例目录"><b class="index-title">案例手记</b><div class="contents-list">
+<a href="#sales" aria-current="location"><span class="contents-number" aria-hidden="true">01</span><span><b>销售教练</b><small>05:12 询价 · 16:09 顾虑</small></span></a>
+<a href="#competitor"><span class="contents-number" aria-hidden="true">02</span><span><b>竞品平台</b><small>8 月 31 日 · 9 月 10 日</small></span></a>
+<a href="#exam"><span class="contents-number" aria-hidden="true">03</span><span><b>试卷与课程</b><small>4 月 3 日 · 4 月 8 日</small></span></a>
+</div></nav>
+<article class="case" id="sales" aria-labelledby="sales-title">
+<div class="case-layout">
+  <header class="case-top">
+    <div class="case-heading">
+      <p class="case-name"><span aria-hidden="true">01</span>销冠 Skill 与销售教练</p>
+      <h1 id="sales-title">8 项只完成 4 项，<br>先补<em>哪一步</em>？</h1>
+      <i class="case-sketch" aria-hidden="true"></i>
+    </div>
+    <p class="case-intro"><a href="#sales-source-2">质检清单</a>上有 3 项“缺失”、1 项“简化”。我让教练回到<a href="#sales-source-1">通话原文</a>，挑出最能回应客户顾虑的一条<a href="#sales-source-3">跟进建议</a>。</p>
+    <p class="case-credit">张晗 · 独立完成 Skill 与工程实现</p>
+  </header>
+  <section class="evidence-gallery" aria-label="销冠 Skill 与销售教练的原始材料">
+<div class="source-tabs" role="tablist" aria-label="销冠 Skill 与销售教练的原始材料">
+  <button type="button" role="tab" id="sales-source-1-tab" aria-selected="false" aria-controls="sales-source-1" tabindex="-1">转写原文</button>
+  <button type="button" role="tab" id="sales-source-2-tab" aria-selected="false" aria-controls="sales-source-2" tabindex="-1">质检清单</button>
+  <button type="button" role="tab" id="sales-source-3-tab" aria-selected="true" aria-controls="sales-source-3" tabindex="0">行动建议</button>
+</div>
+<div class="evidence-panel" id="sales-source-1" role="tabpanel" aria-labelledby="sales-source-1-tab">
+  <figure class="artifact">
+    <a class="artifact-frame document" href="assets/evidence/a1-input.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">先记下客户真正问了什么<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <span class="case-extract"><small>05:12 · 客户</small>“怎么合作呢？合作模式和费用”<small>16:09 · 同一通电话</small>“上上试试，因为不知道课程。”</span>
+      <img src="assets/evidence/a1-input.webp" width="1200" height="3297" loading="lazy" decoding="async" alt="同一通话的脱敏转写原文，保留询价和课程体验顾虑的时间戳">
+    </a>
+    <figcaption><b>同一通话的脱敏转写摘录</b>05:12 出现合作询价，16:09 谈到课程体验顾虑。图像由 2026-09-04 的转写原文于 10-14 脱敏摘录渲染。原音频未核验。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="sales-source-2" role="tabpanel" aria-labelledby="sales-source-2-tab">
+  <figure class="artifact">
+    <a class="artifact-frame landscape" href="assets/evidence/a1-checklist.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">发过资料，还没约好时间<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <img src="assets/evidence/a1-checklist.webp" width="1060" height="623" loading="lazy" decoding="async" alt="同案例历史质检报告的必做项清单，逐项标记完成与缺失">
+    </a>
+    <figcaption><b>同一份历史报告的必做项检查</b>原报告逐项核对开场和时间约定等动作，标记完成 4 项、共 8 项。报告生成于 2026-09-06，10-14 脱敏截图。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="sales-source-3" role="tabpanel" aria-labelledby="sales-source-3-tab" data-initial-panel>
+  <figure class="artifact">
+    <a class="artifact-frame landscape" href="assets/evidence/a1-action.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">16:09，转折在这一句<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <img src="assets/evidence/a1-action.webp" width="1060" height="377" fetchpriority="high" loading="eager" decoding="async" alt="历史报告把未体验课程列为第一障碍，建议约试听或线上演示">
+    </a>
+    <figcaption><b>同一通话的历史报告 · 脱敏截图</b>16:09 客户说“上上试试，因为不知道课程”。报告建议“直接约课程试听/线上演示”。原报告生成于 2026-09-06，10-14 截图。</figcaption>
+  </figure>
+</div>
+<a class="proof-link" href="projects.html#sales-evidence">查阅完整销售教练档案 ↗</a>
 </section>
-<nav class="read-path route" aria-label="三个主案例"><a class="spec-card" href="#sales"><span class="idx">01</span>
-<div><b>销售 Skill</b><small>规则设计、参考路由与错误纠偏</small></div><em aria-hidden="true">↘</em></a><a class="spec-card" href="#competitor"><span class="idx">02</span>
-<div><b>竞品平台</b><small>独立构建、标签与信息状态治理</small></div><em aria-hidden="true">↘</em></a><a class="spec-card" href="#exam"><span class="idx">03</span>
-<div><b>试卷与课程</b><small>产品取舍、数据标准与研发协同</small></div><em aria-hidden="true">↘</em></a>
-</nav>
-<article class="case" id="sales">
-<div class="case-top"><span class="case-index">01</span>
-<div>
-<p class="kicker"><i aria-hidden="true"></i>EXPERTISE → RULES</p>
-<h2>销冠 Skill 与销售教练</h2>
-<p>把专家经验组织为可检查的判断与行动</p></div></div>
-<div class="case-layout">
-<div class="case-copy">
-<dl>
-<div>
-<dt>业务问题</dt>
-<dd>同样的客户沟通材料，不同人员对客户阶段、主要障碍和下一步行动的判断不一致，销冠经验难以复用。</dd></div>
-<div>
-<dt>我的贡献</dt>
-<dd>整理谈单框架、政策边界与真实对话，设计阶段识别、障碍判断、行动建议和执行反馈；根据专家意见持续修正规则。</dd></div>
-<div class="value">
-<dt>交付价值</dt>
-<dd>把散落的专家经验转成可调用、可检查、可修正的工作流程，销售辅导有了共同的判断依据和下一动作。</dd></div>
-<div>
-<dt>职责分工</dt>
-<dd>独立完成 Skill 与工程实现；业务专家提供销售经验，OD负责组织推广。</dd></div>
-</dl></div>
-<figure class="artifact "><a class="artifact-frame" href="assets/evidence/a1-action.webp" aria-haspopup="dialog" aria-controls="case-lightbox" aria-label="放大查看：同案例历史报告 · 脱敏截图"><span class="expand-icon" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5"/></svg></span><img src="assets/evidence/a1-action.webp" width="1060" height="377" loading="lazy" decoding="async" alt="销售教练历史报告中第一障碍与下一步行动建议的脱敏摘录"></a>
-<figcaption><b>同案例历史报告 · 脱敏截图</b>从沟通材料定位第一障碍，给出下一步建议。报告属于历史模型输出，不代表建议已执行。</figcaption><a class="proof-link" href="projects.html#sales-evidence">查看原始材料与完整案例 ↗</a>
-</figure></div>
+  <div class="case-copy"><dl>
+  <div class="sales-check"><dt>清单摘录</dt><dd>
+    <span class="check-line"><span>第 5 项　加微信／发资料</span><b>完成</b></span>
+    <span class="check-line"><span>第 6 项　约明确下一步</span><b>简化</b></span>
+    <p>销售提过 9 月中旬的赋能会，日期没定。客户在 16:09 说想试课，教练建议另约试听或线上演示。</p>
+  </dd></div>
+<div><dt>我的职责</dt><dd>专家提供谈单经验，我设计规则、迭代提示词、处理数据并测试。组织发展团队负责推广。</dd></div>
+<div><dt>交付记录</dt><dd>我交付了 Skill、判断规则、质检报告和测试材料。已通过验收并持续推广，状态由本人确认。</dd></div>
+  </dl></div>
+</div>
 <details class="implementation">
-<summary aria-expanded="false">实现思路与关键取舍<span class="toggle-icon" aria-hidden="true">+</span></summary>
-<div class="implementation-body">
-<div class="flow" aria-label="脱敏沟通材料 → 阶段 / 障碍 / 行动规则 → 建议与执行反馈">
-<div>脱敏沟通材料</div><span aria-hidden="true">→</span>
-<div>阶段 / 障碍 / 行动规则</div><span aria-hidden="true">→</span>
-<div>建议与执行反馈</div></div>
-<div class="tech-copy">
-<div>
-<h3>实现说明</h3>
-<p>按任务加载参考资料，再按资料的权威顺序约束输出；遇到旧案例与公司口径冲突，依据新口径校正。规则摘录与校准记录呈现知识组织、输出约束和反馈回填的实现思路。</p></div>
-<div>
-<h3>关键取舍</h3>
-<p>把同一客户的分析链与不同客户的规则纠偏分开。历史报告用于检查具体判断，跨案例反馈用于修正规则。</p></div></div>
-<p class="stack">文本 Skill · 资料路由 · 规则优先级 · 反馈纠偏</p></div>
+  <summary aria-expanded="false">另案复盘 · 月卡规则为什么要改？<span class="toggle-icon" aria-hidden="true">+</span></summary>
+  <div class="implementation-body tech-copy">
+  <div><h3>月卡规则修订 · 据个人项目记录</h3>
+    <p class="sales-edit"><span>C24　专家判断</span><span aria-hidden="true">⟶</span><strong>C26　按公司确认结果修订</strong></p>
+    <p>公司补充的信息改变了专家先前的判断。我保留原记录，更新教练使用的规则。具体政策和修订原文未公开。</p></div>
+    <div><h3>教练遇到冲突时怎么选</h3><p>我把专家经验和公司政策分开记录。专家经验可以帮助判断怎样跟进，涉及对客户的承诺时，教练必须以有效政策为准。这里的月卡规则来自其他案例。</p></div>
+  </div>
 </details>
-<p class="boundary"><strong>现有依据</strong>规则摘录、同一通话的脱敏输入与历史报告、跨案例专家反馈及公司口径回填。验收通过与持续推广已由本人确认。<br><strong>效果口径</strong>当前材料支持规则与交付过程，尚未形成可核对的持续使用率或成交增益记录。</p>
+<p class="boundary"><strong>材料范围</strong>转写与报告来自同一通电话。后续是否约成、持续使用率和成交增益尚无记录。</p>
 </article>
-<article class="case" id="competitor">
-<div class="case-top"><span class="case-index">02</span>
-<div>
-<p class="kicker"><i aria-hidden="true"></i>BUSINESS → APPLICATION</p>
-<h2>竞品情报与销售支持平台</h2>
-<p>统一比较口径，分开资料确认与话术发布</p></div></div>
+<article class="case" id="competitor" aria-labelledby="competitor-title">
 <div class="case-layout">
-<div class="case-copy">
-<dl>
-<div>
-<dt>业务问题</dt>
-<dd>多个部门重复收集竞品资料，比较口径不一致；销售查阅时难以识别内容依据、确认状态和资料缺口。</dd></div>
-<div>
-<dt>我的贡献</dt>
-<dd>建立3组14个固定标签，分别组织管理比较、销售查阅和维护入口；通过来源、状态和草稿隔离，区分资料确认与正式发布。</dd></div>
-<div class="value">
-<dt>交付价值</dt>
-<dd>把分散资料转成统一标签下可比较、可维护并呈现来源说明的应用，让业务人员查阅时能够区分已确认、待确认和缺失内容。</dd></div>
-<div>
-<dt>职责分工</dt>
-<dd>项目主导、产品设计与独立开发部署；已对接使用流程，OD负责组织推广。</dd></div>
-</dl></div>
-<figure class="artifact "><a class="artifact-frame" href="assets/evidence/a2-comparison-20260910.webp" aria-haspopup="dialog" aria-controls="case-lightbox" aria-label="放大查看：原程序历史本地截图 · 2026-09-10"><span class="expand-icon" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5"/></svg></span><img src="assets/evidence/a2-comparison-20260910.webp" width="1440" height="1113" loading="lazy" decoding="async" alt="竞品平台历史比较页，展示不同竞品的标签、来源与资料缺口"></a>
-<figcaption><b>原程序历史本地截图 · 2026-09-10</b>14标签下横向比较资料，并呈现来源与缺口。历史截图不代表当前线上使用。</figcaption><a class="proof-link" href="projects.html#competitor-evidence">查看原始材料与完整案例 ↗</a>
-</figure></div>
+  <header class="case-top">
+    <div class="case-heading">
+      <p class="case-name"><span aria-hidden="true">02</span>竞品情报与销售支持平台</p>
+      <h2 id="competitor-title">竞品资料核实了，<br>销售能<em>照着说</em>吗？</h2>
+      <i class="case-sketch" aria-hidden="true"></i>
+    </div>
+    <p class="case-intro"><a href="#competitor-source-3">8 月 31 日</a>，平台能比较 4 家竞品。到 <a href="#competitor-source-1">9 月 10 日</a>，资料库扩到 5 家。销售可以核对事实，面向客户的话术要另行发布。</p>
+    <p class="case-credit">张晗 · 主导产品设计，独立开发部署并对接使用流程，15 个工作日搭出首版</p>
+  </header>
+  <section class="evidence-gallery" aria-label="竞品情报与销售支持平台的原始材料">
+<div class="source-tabs" role="tablist" aria-label="竞品情报与销售支持平台的原始材料">
+  <button type="button" role="tab" id="competitor-source-1-tab" aria-selected="true" aria-controls="competitor-source-1" tabindex="0">管理比较</button>
+  <button type="button" role="tab" id="competitor-source-2-tab" aria-selected="false" aria-controls="competitor-source-2" tabindex="-1">销售查阅</button>
+  <button type="button" role="tab" id="competitor-source-3-tab" aria-selected="false" aria-controls="competitor-source-3" tabindex="-1">早期版本</button>
+</div>
+<div class="evidence-panel" id="competitor-source-1" role="tabpanel" aria-labelledby="competitor-source-1-tab" data-initial-panel>
+  <figure class="artifact">
+    <a class="artifact-frame landscape" href="assets/evidence/a2-comparison-20260910.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">同一标签，横向看五家<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <img src="assets/evidence/a2-comparison-20260910.webp" width="1440" height="1113" loading="lazy" decoding="async" alt="原程序历史比较页，包含竞品标签、资料状态与缺口">
+    </a>
+    <figcaption><b>原程序历史本地截图 · 2026-09-10</b>管理比较页按标签横看资料、来源与缺口，画面保留当时的状态。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="competitor-source-2" role="tabpanel" aria-labelledby="competitor-source-2-tab">
+  <figure class="artifact">
+    <a class="artifact-frame landscape" href="assets/evidence/a2-sales-20260910.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">查事实，也要能查来源<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <img src="assets/evidence/a2-sales-20260910.webp" width="1440" height="1217" loading="lazy" decoding="async" alt="原程序历史销售查询页，显示事实、确认状态和来源">
+    </a>
+    <figcaption><b>销售查询与来源 · 2026-09-10</b>同版本的销售查询页显示具体事实、确认状态和来源。截图可核查当时界面，未记录当前使用量。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="competitor-source-3" role="tabpanel" aria-labelledby="competitor-source-3-tab">
+  <figure class="artifact">
+    <a class="artifact-frame landscape" href="assets/evidence/a2-comparison-20260831.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">先从四家竞品开始<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <img src="assets/evidence/a2-comparison-20260831.webp" width="1440" height="680" loading="lazy" decoding="async" alt="8 月 31 日竞品平台的原程序历史比较页">
+    </a>
+    <figcaption><b>早期比较页 · 2026-08-31</b>早期版本以 14 个标签组织 4 家竞品，形成 56 个档案位。画面来自原程序的本地历史记录。</figcaption>
+  </figure>
+</div>
+<a class="proof-link" href="projects.html#competitor-evidence">查阅完整竞品平台档案 ↗</a>
+</section>
+  <div class="case-copy"><dl>
+  <div><dt>产品取舍</dt><dd>我把“资料已确认”和“话术已发布”分开。管理者可以横向比较，销售查到的每条事实都能回看来源和状态，维护人员另有录入入口。</dd></div>
+<div><dt>我的职责</dt><dd>我从需求和信息架构做到开发部署。OD 负责组织推广。履历记载的技术栈是 Flask、SQLite 和 HTML，Codex 与 WorkBuddy 用于辅助开发。</dd></div>
+<div><dt>交付记录</dt><dd>9 月 10 日快照中，5 家竞品 × 14 个标签形成 70 个资料项：43 已确认、5 待确认、22 空缺。同期 35 条话术还在草稿区，正式发布 0 条。</dd></div>
+  </dl></div>
+</div>
 <details class="implementation">
-<summary aria-expanded="false">实现思路与关键取舍<span class="toggle-icon" aria-hidden="true">+</span></summary>
-<div class="implementation-body">
-<div class="flow" aria-label="多来源竞品资料 → 14标签 / 来源 / 状态 → 比较、查询与维护入口">
-<div>多来源竞品资料</div><span aria-hidden="true">→</span>
-<div>14标签 / 来源 / 状态</div><span aria-hidden="true">→</span>
-<div>比较、查询与维护入口</div></div>
-<div class="tech-copy">
-<div>
-<h3>实现说明</h3>
-<p>Flask与SQLite为个人履历记载的技术栈，Codex与WorkBuddy用于辅助开发。历史页面可检查标签、资料状态和查询路径；本案例重点展示信息治理与应用交付，运行时模型调用及其效果尚未形成可展示记录。</p></div>
-<div>
-<h3>关键取舍</h3>
-<p>“资料已确认”和“话术已发布”分别管理。待核实资料可以暴露缺口，不能自然进入正式销售话术。</p></div></div>
-<p class="stack">Flask · SQLite · HTML（个人履历技术栈）；Codex / WorkBuddy辅助开发</p></div>
+  <summary aria-expanded="false">如何同时支持比较、查询和维护？<span class="toggle-icon" aria-hidden="true">+</span></summary>
+  <div class="implementation-body tech-copy">
+  <div><h3>固定比较单位</h3><p>把资料拆为 3 组、14 个固定标签。同一标签下保留各家资料的来源与缺口，缺失项继续显示，给维护人员留下补证入口。</p></div>
+<div><h3>独立管理发布状态</h3><p>资料维护与销售话术分别管理。公司信息可以已核实，同一信息衍生的话术仍是草稿。历史页面支持核对比较和查询路径。运行时模型调用暂无可展示记录。</p></div>
+  </div>
 </details>
-<p class="boundary"><strong>现有依据</strong>保留2026年8月31日、9月10日的原程序历史截图。9月10日快照为5家竞品70个资料项，其中43已确认、5待确认、22空缺。<br><strong>效果口径</strong>同日35条话术为草稿，正式发布为0；这组历史状态不代表当前使用量。查询时间、持续采用和业务转化尚无测量记录。</p>
+<p class="boundary"><strong>材料范围</strong>展示的是 2026 年 8 月 31 日和 9 月 10 日的原程序历史本地截图。查询时间、持续使用量和业务转化尚无测量记录。</p>
 </article>
-<article class="case" id="exam">
-<div class="case-top"><span class="case-index">03</span>
-<div>
-<p class="kicker"><i aria-hidden="true"></i>PRODUCT RULES → DELIVERY</p>
-<h2>AI 试卷分析与课程推荐</h2>
-<p>让分析结果对齐已有课程资源</p></div></div>
+<article class="case" id="exam" aria-labelledby="exam-title">
 <div class="case-layout">
-<div class="case-copy">
-<dl>
-<div>
-<dt>业务问题</dt>
-<dd>模型自由拆分的知识点难以对应既有课程，试卷分析结果无法稳定衔接可交付的课程资源。</dd></div>
-<div>
-<dt>我的贡献</dt>
-<dd>将题号与知识库作为对应关系，定义小题、分值、答案等字段和样板；先交付分析，再补课程推荐，协调业务、教研和研发。</dd></div>
-<div class="value">
-<dt>交付价值</dt>
-<dd>把“生成分析”转成能接入既有课程的产品与数据规则，让教研资源准备和研发实现有共同的字段、样板与版本范围。</dd></div>
-<div>
-<dt>职责分工</dt>
-<dd>负责产品取舍、PRD、数据标准与交付协调；系统由研发团队实现。</dd></div>
-</dl></div>
-<figure class="artifact portrait"><a class="artifact-frame" href="assets/evidence/a4-course-prototype.webp" aria-haspopup="dialog" aria-controls="case-lightbox" aria-label="放大查看：原PRD界面原型 · 非上线截图"><span class="expand-icon" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5"/></svg></span><img src="assets/evidence/a4-course-prototype.webp" width="395" height="768" loading="lazy" decoding="async" alt="课程推送 PRD 原型，展示分析结果与已有课程资源的对应"></a>
-<figcaption><b>原PRD界面原型 · 非上线截图</b>课程推送的设计原型，用于说明分析如何衔接已有资源。原型内容不代表真实学生结果。</figcaption><a class="proof-link" href="projects.html#exam-evidence">查看原始材料与完整案例 ↗</a>
-</figure></div>
+  <header class="case-top">
+    <div class="case-heading">
+      <p class="case-name"><span aria-hidden="true">03</span>AI 试卷分析与课程推荐</p>
+      <h2 id="exam-title">模型拆出知识点，<br>教研却<em>找不到课</em>。</h2>
+      <i class="case-sketch" aria-hidden="true"></i>
+    </div>
+    <p class="case-intro">同一知识点，模型有好几种叫法。我和教研、研发改用题号查已有课程。比如化学样表里，<a href="#exam-source-2">第 4 题对应第 17 招</a>。先交付试卷分析，备好课程再接入推荐。</p>
+    <p class="case-credit">张晗 · 主笔 PRD，协调教研与研发交付</p>
+  </header>
+  <section class="evidence-gallery" aria-label="AI 试卷分析与课程推荐的原始材料">
+<div class="source-tabs" role="tablist" aria-label="AI 试卷分析与课程推荐的原始材料">
+  <button type="button" role="tab" id="exam-source-1-tab" aria-selected="false" aria-controls="exam-source-1" tabindex="-1">诊断原型</button>
+  <button type="button" role="tab" id="exam-source-2-tab" aria-selected="true" aria-controls="exam-source-2" tabindex="0">字段原表</button>
+  <button type="button" role="tab" id="exam-source-3-tab" aria-selected="false" aria-controls="exam-source-3" tabindex="-1">课程原型</button>
+</div>
+<div class="evidence-panel" id="exam-source-1" role="tabpanel" aria-labelledby="exam-source-1-tab">
+  <figure class="artifact">
+    <a class="artifact-frame document" href="assets/evidence/a4-diagnosis-prototype.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">先看一道题错在哪里<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <span class="case-extract"><small>数学诊断原型 · 示例</small>“你的核心薄弱点在于【二次函数综合运用】”</span>
+      <img src="assets/evidence/a4-diagnosis-prototype.webp" width="406" height="946" loading="lazy" decoding="async" alt="原 PRD 中的试卷诊断界面原型，以示例数据展示诊断维度">
+    </a>
+    <figcaption><b>原 PRD 诊断原型 · 非运行页</b>署名 PRD 草稿用知识点、难度和综合诊断呈现试卷分析。原型中的 85 分和得分率均为示例。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="exam-source-2" role="tabpanel" aria-labelledby="exam-source-2-tab" data-initial-panel>
+  <figure class="artifact">
+    <a class="artifact-frame field-strip" href="assets/evidence/a4-chemistry-mapping.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">沿着题号，找到已有的课<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <span class="case-extract"><small>化学样表 · 第 4 题</small>D-CHEM-004　→　<strong>第 17 招</strong></span>
+      <img src="assets/evidence/a4-chemistry-mapping.webp" width="1388" height="163" loading="lazy" decoding="async" alt="化学知识库原表截图，显示题号、知识点及对应课程名称">
+    </a>
+    <figcaption><b>化学知识库 · 历史原表字段摘录</b>原表保留题号、知识点和课程名称等字段，可追查设计中怎么找到已有课程。所示内容是资源映射样表。</figcaption>
+  </figure>
+</div>
+<div class="evidence-panel" id="exam-source-3" role="tabpanel" aria-labelledby="exam-source-3-tab">
+  <figure class="artifact">
+    <a class="artifact-frame document" href="assets/evidence/a4-course-prototype.png" aria-haspopup="dialog" aria-controls="case-lightbox">
+      <span class="ink-note" aria-hidden="true">推荐要能回到课程目录<svg viewBox="0 0 44 24"><path d="M2 3C19 0 34 3 39 21m-9-6 9 6 3-10"/></svg></span>
+      <span class="expand-icon">查看原图 <i aria-hidden="true">↗</i></span>
+      <span class="case-extract"><small>数学课程原型 · 示例</small>二次函数综合运用<br>↓<br>二次函数数形结合口诀</span>
+      <img src="assets/evidence/a4-course-prototype.webp" width="395" height="768" loading="lazy" decoding="async" alt="课程推送 PRD 界面原型，展示分析如何衔接已有课程资源">
+    </a>
+    <figcaption><b>原PRD界面原型 · 非上线截图</b>课程推送原型说明分析如何衔接已有资源，示例内容不代表真实学生结果。</figcaption>
+  </figure>
+</div>
+<a class="proof-link" href="projects.html#exam-evidence">查阅完整试卷分析档案 ↗</a>
+</section>
+  <div class="case-copy"><dl>
+  <div><dt>产品取舍</dt><dd>把小题、分值、答案和已有课程写成样板。用真实课程清单约束推荐范围，教研可以按同一结构准备资源。</dd></div>
+<div><dt>我的职责</dt><dd>我负责产品取舍、PRD、数据标准、测试与交付协调，系统由研发团队开发。</dd></div>
+<div><dt>交付记录</dt><dd>项目履历记录，0.9 分析首版用时 11 天，4 月 3 日交付。4 月 8 日补齐 1.0 课程推荐。可核查的资料包括署名 PRD、原型和化学、物理知识库。</dd></div>
+  </dl></div>
+</div>
 <details class="implementation">
-<summary aria-expanded="false">实现思路与关键取舍<span class="toggle-icon" aria-hidden="true">+</span></summary>
-<div class="implementation-body">
-<div class="flow" aria-label="题号与作答数据 → 知识库 / 已有课程映射 → 分析与课程衔接">
-<div>题号与作答数据</div><span aria-hidden="true">→</span>
-<div>知识库 / 已有课程映射</div><span aria-hidden="true">→</span>
-<div>分析与课程衔接</div></div>
-<div class="tech-copy">
-<div>
-<h3>实现说明</h3>
-<p>产品设计用题号、知识库及已有课程的对应关系约束推荐范围。原表展示字段与资源映射；系统工程实现由研发承担，页面依据现有材料说明产品与数据规则。</p></div>
-<div>
-<h3>关键取舍</h3>
-<p>先保证分析和数据可用，再推进课程推荐；通过固定字段与教研样板，减少自由知识点名称与真实课程之间的脱节。</p></div></div>
-<p class="stack">PRD · 字段样板 · 题号与知识库映射 · 分期交付</p></div>
+  <summary aria-expanded="false">为什么分两次交付，课程字段又能证明什么？<span class="toggle-icon" aria-hidden="true">+</span></summary>
+  <div class="implementation-body tech-copy">
+  <div><h3>把依赖排在前面</h3><p>0.9 先解决试卷分析与答题字段。1.0 再引入已整理的课程资源，减少分析首版对推荐资源准备的依赖。</p></div>
+<div><h3>核对字段含义</h3><p>PRD 设计了内容库 ID 的配置。化学原表的 Course_lecture 保存课程名称。原表可以核对题号与内容的映射，无法单独证明后台已实现 ID 绑定。</p></div>
+  </div>
 </details>
-<p class="boundary"><strong>现有依据</strong>已提供带署名与日期的PRD摘录、诊断及课程原型、化学和物理知识库原表。个人履历记录首版11天、4月3日0.9分析与4月8日1.0推荐。<br><strong>效果口径</strong>PRD与知识库证明设计思路；与具体上线版本的关联仍待补证。原型分数为示例，不用于说明学生提分、推荐准确率或招生效果。</p>
+<p class="boundary"><strong>材料范围</strong>PRD 与知识库支持设计思路，与具体上线版本的归属仍待补证。原型分数是示例，未用于证明学生提分、推荐准确率或招生效果。</p>
 </article>
-<section class="archive-note spec-card">
-<div>
-<h2>继续查看完整实践</h2>
-<p>AI场景诊断与培训、讲义工具、知识关联及其他实践保留在完整档案中。培训项目含89份问卷、12项体验评分的匿名聚合复算，均值4.38/5；该指标用于课程体验评价。</p></div><a href="projects.html#atlas">全部14个项目与能力依据 ↗</a>
-</section></main>
+<div class="closing">
+<section><h2>继续查看项目与能力</h2><p>完整档案收录 14 个项目，其中包含岗位 AI 培训的署名课件与 89 份问卷汇总。12 项课程体验评分平均为 4.38/5。</p><a href="projects.html#atlas">阅读完整项目档案 ↗</a></section>
+<section><h2>关于张晗</h2><p>现任三陶（上海）AI 学科产品架构师。英国埃克塞特大学硕士，有英国全职教学助理与兼职研究助理经历。</p><a href="projects.html#about">经历与能力 ↗</a> <a href="mailto:994415182@qq.com">联系 Daniel ↗</a></section>
+</div>
+</main>
 <dialog id="case-lightbox" class="case-lightbox" aria-labelledby="case-lightbox-title">
   <div class="viewer-tools">
-<h2 id="case-lightbox-title">材料原图</h2><button class="close" type="button" autofocus>关闭</button></div>
-  <img alt="">
+    <h2 id="case-lightbox-title">材料原图</h2>
+    <div class="viewer-actions"><button class="zoom" type="button" aria-pressed="false">原始尺寸</button><button class="close" type="button" autofocus>关闭</button></div>
+  </div>
+  <div class="image-viewport" tabindex="0" role="region" aria-label="证据图片查看区"><img alt=""></div>
+  <p class="viewer-hint" hidden>左右滑动查看原图，点「适应窗口」看全图。</p>
+  <p class="viewer-info"></p>
 </dialog>
 <footer id="contact" class="site-contact">
   <div class="wrap">
-    <div class="site-contact-panel spec-card" data-reveal>
-      <div class="horizon" aria-hidden="true"></div>
-      <p class="kicker"><i aria-hidden="true"></i><i></i>Let’s build something useful.</p>
-      <h2>从一个<span class="accent">真实问题</span>开始。</h2>
-      <p>如果你正在把 AI 接进具体业务，欢迎聊聊任务、数据和交付范围。</p>
+    <div class="site-contact-panel" data-reveal>
+      <div>
+        <p class="kicker"><i></i>Contact</p>
+        <h2>带着一个业务问题来聊。</h2>
+      </div>
       <div class="site-contact-actions">
-        <a class="btn btn-primary" href="mailto:994415182@qq.com">994415182@qq.com <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="tel:18055390909">180 5539 0909</a>
+        <a class="footer-invite" href="mailto:994415182@qq.com" data-interview="contact">邀请面试 <span aria-hidden="true">↗</span></a>
+        <a href="mailto:994415182@qq.com">994415182@qq.com <span aria-hidden="true">↗</span></a>
+        <a href="tel:18055390909">180 5539 0909 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="site-footer">
-      <span>DANIEL / APPLIED INTELLIGENCE / 2026</span>
-      <span>项目职责与阶段分别说明；交互样板采用示例数据。</span>
-      <a href="projects.html#atlas">完整作品档案 ↗</a>
+      <span>© 2026 Daniel Zhang · 张晗</span>
+      <a href="assets/daniel-zhang.pdf" download="张晗-AI产品简历.pdf">下载简历 PDF ↓</a>
+      <a class="desk-return" href="index.html#desk">探索工作台 ↗</a>
+      <a href="#top">回到顶部 ↑</a>
     </div>
   </div>
-</footer><script>
-// The links still open the source images where a native modal is unavailable.
-(() => {
-  const page = document.querySelector('.cases-page');
-  const dialog = document.querySelector('.case-lightbox');
-  const preview = dialog.querySelector('img');
-  const title = dialog.querySelector('h2');
-
-  page.querySelectorAll('details').forEach(panel => {
-    const summary = panel.querySelector('summary');
-    function syncExpanded() {
-      summary.setAttribute('aria-expanded', String(panel.open));
-    }
-    syncExpanded();
-    panel.addEventListener('toggle', syncExpanded);
-  });
-
-  if (typeof dialog.showModal !== 'function') return;
-  function closePreview() {
-    if (window.portfolioDialog) window.portfolioDialog.close(dialog);
-    else dialog.close();
-  }
-
-  page.querySelectorAll('.artifact-frame').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      const image = link.querySelector('img');
-      title.textContent = link.closest('figure').querySelector('figcaption b').textContent;
-      preview.src = link.href;
-      preview.alt = image.alt;
-      if (window.portfolioDialog) window.portfolioDialog.open(dialog);
-      else dialog.showModal();
-    });
-  });
-  dialog.querySelector('.close').addEventListener('click', closePreview);
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) closePreview();
-  });
-})();
-</script>
+</footer>
+<script src="assets/js/casebook.js"></script>
 <script src="assets/js/vendor/motion-mini-15.0.1.js"></script>
+<script src="assets/js/portfolio-index.js"></script>
+<script src="assets/js/portfolio-search.js"></script>
+<script src="assets/js/interview.js"></script>
+<script src="assets/js/inspect.js"></script>
 <script src="assets/js/site.js"></script>
 </body></html>

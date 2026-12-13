@@ -32,20 +32,32 @@
     applyMotion();
   });
   applyMotion();
+  const navigation = performance.getEntriesByType?.('navigation')[0];
+  if (root.dataset.motion==='on' && navigation?.type==='navigate' &&
+      (location.protocol==='file:' || document.referrer.startsWith(location.origin + '/'))) {
+    root.classList.add('arriving');
+    setTimeout(()=>root.classList.remove('arriving'), 275);
+  }
   // Keep each native dialog modal (and keyboard focus contained) through its exit.
   const active = new Map();
-  function changeDialog(dialog, entering) {
+  const anchors = new WeakMap();
+  function changeDialog(dialog, entering, anchor) {
     const previous = active.get(dialog);
     if (previous?.entering === entering) return previous.finished;
     if (!previous && dialog.open === entering) return Promise.resolve(true);
     if (previous) previous.interrupt();
 
     const drawer = dialog === menu;
-    if (entering && !dialog.open) dialog.showModal();
+    if (entering && !dialog.open) {
+      if (anchor instanceof Element) anchors.set(dialog,anchor);
+      dialog.showModal();
+    }
     dialog.toggleAttribute('data-closing', !entering);
+    document.dispatchEvent(new CustomEvent('portfolio:layer',{detail:{dialog,entering}}));
     function settle() {
       if (!entering && dialog.open) {
         dialog.close();
+        anchors.delete(dialog);
         if (drawer) opener.focus({preventScroll:true});
       }
       dialog.removeAttribute('data-closing');
@@ -57,7 +69,24 @@
       return Promise.resolve(true);
     }
 
-    const hiddenTransform = drawer ? 'translateX(100%)' : 'scale(.95)';
+    // Travel a short distance along the line from the object to the open
+    // sheet. Leave the dialog at its natural, responsive layout size.
+    const source = anchors.get(dialog);
+    let shift = '';
+    if (source?.isConnected && source.getClientRects().length && dialog.id!=='desk') {
+      const rect = source.getBoundingClientRect();
+      const dx = rect.left+rect.width/2-innerWidth/2;
+      const dy = rect.top+rect.height/2-innerHeight/2;
+      const f = Math.min(.18,62 / (Math.hypot(dx,dy)||1));
+      shift = 'translate3d('+(dx*f)+'px,'+(dy*f)+'px,0) ';
+    }
+    const gesture = {
+      notes:'perspective(1350px) rotateY(-9deg) ',
+      pen:'rotate(-2.8deg) ',
+      files:'translateY(18px) ',
+      story:'perspective(1400px) rotateX(-8deg) '
+    }[dialog.dataset.page] || '';
+    const hiddenTransform = drawer ? 'translateX(100%)' : shift+gesture+'scale(.95)';
     const shownTransform = drawer ? 'translateX(0%)' : 'scale(1)';
     const initialTransform = previous ? null : entering ? hiddenTransform : shownTransform;
     const initialOpacity = previous ? null : entering ? 0 : 1;
@@ -92,7 +121,7 @@
   }
 
   const dialogs = window.portfolioDialog = {
-    open: dialog => changeDialog(dialog, true),
+    open: (dialog, anchor) => changeDialog(dialog, true, anchor),
     close: dialog => changeDialog(dialog, false)
   };
   document.querySelectorAll('dialog').forEach(dialog => {
@@ -128,10 +157,8 @@
 })();
 
 (() => {
-  const nav = document.getElementById('nav');
   const bar = document.getElementById('scroll-bar');
   function updateProgress() {
-    nav.classList.toggle('scrolled', scrollY > 24);
     const travel = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     bar.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / travel)));
   }
@@ -151,7 +178,7 @@
       if (!entry.isIntersecting) continue;
       const item = entry.target;
       const group = item.parentElement;
-      if (group.matches('.build-grid, .route')) {
+      if (group.matches('.build-grid')) {
         const index = groups.get(group) || 0;
         item.style.setProperty('--reveal-delay', (index * 650) + 'ms');
         groups.set(group, index + 1);
