@@ -1,0 +1,132 @@
+/* A paper index for exploring the work. */
+html:has(.paper-dialog[open]) {overflow:hidden}
+.paper-dialog {
+  --pen:#1749d6;
+  width:min(650px,calc(100% - 36px));
+  height:min(758px,calc(100dvh - 48px));
+  max-width:none;
+  max-height:calc(100dvh - 20px);
+  padding:0;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid #1112;
+  border-radius:20px;
+  box-shadow:0 30px 100px #0a132732;
+  overscroll-behavior:contain;
+  overflow:hidden;
+}
+.paper-dialog[open] {display:flex;flex-direction:column}
+.paper-dialog::backdrop {background:#08101d57;backdrop-filter:blur(7px)}
+.paper-dialog svg {width:19px;height:19px;flex:none}
+.paper-dialog button,.paper-dialog a {touch-action:manipulation}
+.paper-dialog :is(input,textarea,button,a):focus-visible {outline:2px solid var(--pen);outline-offset:2px}
+.paper-dialog .read-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper-top,.paper-end,.answer-bar,.invite-actions,.invite-line,.job-submit {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.paper-top,.paper-end {flex:none;padding:15px 30px}
+.paper-top {border-bottom:1px solid var(--line)}
+.paper-end {font-size:14px;border-top:1px solid var(--line)}
+.paper-end a {padding:7px 0}
+.paper-end button,.job-submit button {display:inline-flex;align-items:center;gap:10px;color:#fff;background:var(--ink);border-radius:25px;min-height:42px;font-size:14px;padding:0 20px;flex:none}
+.paper-end button:hover,.job-submit button:hover {background:var(--pen)}
+.paper-close {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);transition:transform .24s var(--spring)}
+.paper-close:hover {transform:rotate(8deg);background:#f6f6f5}
+.paper-switch {display:flex;gap:24px;align-self:stretch}
+.paper-switch button {font-size:16px;color:var(--muted);position:relative}
+.paper-switch button[aria-pressed=true] {color:var(--pen);font-weight:620}
+.paper-switch button[aria-pressed=true]::after {content:"";position:absolute;height:2px;bottom:-16px;inset-inline:0;background:currentColor}
+.paper-scroll {min-height:0;flex:1;overflow-y:auto;padding:24px 32px 30px;overscroll-behavior:contain;scrollbar-width:thin}
+.paper-scroll section {margin:0}
+.paper-form {display:flex;align-items:center;gap:12px;padding:8px 9px 8px 17px;background:#f7f8fb;border-radius:13px;border:1px solid #d9dce4}
+.paper-form:focus-within {border-color:var(--pen);box-shadow:0 0 0 3px #1749d610}
+.paper-form input {padding:0;border:0;background:transparent;font:16px/1.4 var(--sans);color:var(--ink);min-width:0;flex:1;height:36px}
+.paper-form input:focus-visible {outline:none}
+.paper-dialog :is(input,textarea)::placeholder {color:#67686b}
+.paper-form button {display:grid;place-items:center;background:var(--pen);color:#fff;border-radius:9px;width:37px;height:37px}
+.paper-form button svg {width:23px;height:23px}
+.paper-answer {padding-top:20px}
+.paper-answer h2,.invite-body h2,.job-form label {display:block;margin:0;font:700 clamp(24px,3vw,30px)/1.35 var(--serif);letter-spacing:-.035em}
+.paper-answer h2:focus {outline:none}
+.paper-answer p,.invite-body p,.paper-guide,.role-gaps {font-size:16px;line-height:1.8;color:var(--ink-2);margin:12px 0;text-wrap:pretty}
+.paper-answer .paper-guide,.paper-guide {font-size:13px;color:var(--muted);margin:8px 0 19px}
+.paper-prompt {display:flex;align-items:center;justify-content:space-between;width:100%;gap:18px;min-height:46px;text-align:left;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.paper-prompt svg {transition:transform 240ms var(--ease)}
+.paper-prompt:hover,.paper-source:hover,.paper-end a:hover,.invite-line a:hover,.answer-bar button:hover {color:var(--pen)}
+.paper-prompt:hover svg {transform:translateX(4px)}
+.paper-label {color:var(--pen);font:550 13px/1.5 var(--sans);letter-spacing:.04em}
+.answer-bar {margin-bottom:10px}
+.answer-bar button,.role-clear {color:var(--muted);font-size:13px;min-height:34px;text-decoration:underline;text-underline-offset:4px}
+.paper-answer h3 {margin:26px 0 8px}
+.paper-sources {display:flex;gap:0 18px;flex-wrap:wrap}
+.paper-source {display:inline-flex;align-items:center;gap:5px;color:var(--pen);font-size:14px;line-height:1.5;min-height:36px}
+.paper-source svg {width:16px;height:16px}
+.paper-source:hover {text-decoration:underline;text-underline-offset:4px}
+.job-form textarea {display:block;border:1px solid var(--line-2);width:100%;resize:vertical;min-height:94px;height:116px;margin:15px 0 12px;padding:12px 15px;border-radius:10px;font:16px/1.55 var(--sans);color:var(--ink)}
+.job-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.job-controls button {padding:6px 13px;border-radius:24px;background:#f3f5fa;font-size:13px;color:#293b64}
+.job-controls button:hover {color:var(--pen);background:#ebf1ff}
+.job-submit {padding:18px 0}
+.job-submit span {font-size:12px;color:var(--muted);text-wrap:pretty}
+.role-results h3 {margin:6px 0 12px}
+.role-results .paper-source {display:flex;gap:15px;justify-content:space-between;border-block-start:1px solid var(--line);padding:12px 0;color:var(--ink);text-decoration:none}
+.role-results .paper-source:hover strong {color:var(--pen)}
+.role-results small {font-size:12px;color:var(--pen)}
+.role-results strong {display:block;font-size:15px;font-weight:500;margin-top:4px}
+.role-gaps {font-size:14px;margin:8px 0;padding:12px 16px;background:#f6f6f4;overflow-wrap:anywhere}
+.invite-sheet {height:fit-content;width:min(520px,calc(100% - 28px));overflow-y:auto}
+.invite-sheet .paper-top {border:none}
+.invite-body {padding:4px 32px 34px}
+.invite-body h2 {font-size:clamp(30px,4vw,42px)}
+.invite-body p {font-size:15px;margin-bottom:22px}
+.invite-line {min-height:61px;border-block-start:1px solid var(--line)}
+.invite-line a,.invite-line button {display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:18px;font-weight:550;letter-spacing:-.015em}
+.invite-line button {font-weight:480;font-size:13px;color:var(--pen);flex:none}
+.invite-line button svg {width:16px}
+.invite-body .copy-note {font-size:13px;min-height:24px;color:var(--pen);margin:0 0 10px}
+.invite-actions {justify-content:flex-start;gap:22px}
+@media(max-width:600px) {
+  .paper-dialog {width:calc(100% - 18px);height:calc(100dvh - 24px);border-radius:15px}
+  .paper-scroll {padding:19px 18px 24px}
+  .paper-top,.paper-end {padding:12px 18px}
+  .paper-switch {gap:18px}
+  .paper-switch button[aria-pressed=true]::after {bottom:-13px}
+  .paper-answer p {font-size:15px}
+  .paper-answer {padding-top:20px}
+  .paper-prompt {min-height:48px;font-size:14px}
+  .paper-form {padding-left:10px;gap:6px}
+  .job-controls button {font-size:12px;padding:6px 10px}
+  .invite-sheet {height:fit-content}
+  .invite-body {padding:4px 20px 24px}
+  .invite-line a {font-size:16px}
+  .invite-line button {gap:3px}
+  .invite-line a svg {display:none}
+}
+@media(max-width:365px) {
+  .paper-form>svg,.invite-line button svg {display:none}
+  .invite-line a {font-size:15px}
+  .invite-actions {gap:15px}
+  .invite-actions .btn {font-size:14px;padding:0 16px}
+  .job-controls {gap:4px}
+  .job-controls button {padding:7px}
+}
+
+
+.job-form.has-result textarea {height:102px;min-height:76px}
+.job-form.has-result .job-submit {padding-block:10px}
+.job-form.has-result .job-submit span {text-wrap:wrap}
+.role-results .paper-source strong {font-weight:480}
+@media(max-width:450px){
+  .job-form.has-result label {font-size:20px}
+  .job-form.has-result textarea {margin-top:10px}
+  .job-form.has-result .job-submit {gap:10px}
+  .role-results .paper-source {padding-block:10px}
+}
+
+.role-results .answer-bar {margin:0 0 5px}
+.role-results .answer-bar h3 {margin:0}
+.role-results .transfer {color:var(--pen);flex:none}
+.copy-feedback {color:var(--pen);font-size:13px;margin-bottom:10px}
+.summary-output {display:block;width:100%;height:94px;font:14px/1.5 var(--sans)}
+@media(max-width:365px){
+  .job-form.has-result textarea {height:119px}
+  .role-results .answer-bar {flex-wrap:wrap;gap:4px}
+}

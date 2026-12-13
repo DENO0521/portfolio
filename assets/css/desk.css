@@ -1,0 +1,120 @@
+/* Secondary sheets, annotations and project navigation. */
+#desk-sheet {background:white;color:#151515;padding:0;margin:auto;width:min(1180px,94vw);height:fit-content;max-width:none;max-height:92dvh;border-radius:6px;border:1px solid #1d335334;overflow:hidden;box-shadow:0 25px 100px #02102b30}
+#desk-sheet::backdrop {background:#06163394;backdrop-filter:blur(9px)}
+#desk-sheet[open] {display:flex;flex-direction:column}
+.sheet-tools {display:flex;align-items:center;justify-content:space-between;min-height:56px;flex:none;padding:0 12px 0 24px;position:relative;border-bottom:1px solid var(--line)}
+.sheet-tools button {min-height:44px;display:flex;align-items:center;gap:8px;color:#144cda;font-size:14px}
+.sheet-tools svg {width:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.sheet-tools p {position:absolute;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;display:flex;gap:10px;align-items:center}
+#sheet-numeral {font:italic 19px/1.1 var(--serif);color:#164acf}
+#sheet-close {width:44px;justify-content:center;color:var(--ink)}
+#sheet-close:hover {color:#164acf}
+.sheet-body {overflow:auto;overscroll-behavior:contain;scroll-padding-top:14px}
+.sheet-body :is(.selected,.rule-notes,.route-atlas) {border:0}
+.sheet-body .wrap {width:92%}
+.sheet-body .route-atlas {padding:30px 0 40px}
+.sheet-body .rule-notes {padding:clamp(25px,4.3vw,64px) 0}
+.sheet-body .selected {padding-bottom:12px}
+.sheet-body .work-heading {padding:17px 0 9px}
+.sheet-body .work-heading h2 {font-size:24px}
+.sheet-body .projects-list {margin-bottom:19px}
+.sheet-body .projects-list a {padding-block:8px 12px}
+.sheet-body .page-turn {margin-top:20px}
+@media(min-width:941px){
+  .sheet-body .projects-list i {width:64px}
+  .sheet-body .projects-list h3 {font-size:17px}
+  .sheet-body .projects-list p {font-size:12px}
+  .sheet-body .sketchbook .study {--gutter:clamp(24px,2.8vw,38px);min-height:432px}
+  .sheet-body .sketchbook .decision h3 {font-size:clamp(27px,2.65vw,36px)}
+  .sheet-body .sketchbook .decision p:not(.responsibility) {font-size:15px}
+  .sheet-body .sketchbook .decision {padding-block:32px}
+  .sheet-body .sketchbook .study .folio-note {padding-block:42px 18px}
+  .sheet-body .folio-note .folio-quote {min-height:150px}
+}
+@media(max-width:690px){
+  #desk-sheet {width:calc(100% - 20px);max-height:calc(100dvh - 24px)}
+  .sheet-tools {padding:0 4px 0 12px}
+  .sheet-body .wrap {width:calc(100% - 28px)}
+  .sheet-body .sketchbook .study {--gutter:15px}
+  .sheet-body .work-heading h2 {font-size:20px}
+  .sheet-body .work-heading h2 span {display:none}
+  .sheet-body .route-heading h2 {font-size:clamp(22px,6vw,28px)}
+  .sheet-body .projects-list p {display:none}
+  .sheet-body .projects-list a {gap:5px}
+  .sheet-body .projects-list {gap:0 8px}
+  .sheet-body .folio-note .folio-options {gap:0 5px}
+  .sheet-body .room-controls {margin-top:12px}
+  .sheet-body .sketchbook .try-project {gap:8px}
+  .sheet-tools p {left:auto;transform:none;right:61px}
+}
+@media(max-width:369px){
+  .sheet-body .sketchbook .decision h3 {font-size:22px}
+  .sheet-body .page-turn button span {font-size:11px}
+  .sheet-body .page-turn {gap:5px}
+  .sheet-body .folio-time small {display:none}
+}
+.route-intro {max-width:45em;font-size:clamp(14px,1.14vw,17px);color:var(--ink-2);line-height:1.8;margin:16px 0 0;text-wrap:pretty}
+.sheet-body .route-landscape {margin-inline:0}
+@media(max-width:600px){
+  .sheet-body .route-atlas .route-landscape {margin-inline:-14px}
+  .route-intro {margin-top:14px}
+}
+@media (max-height:440px) and (orientation:landscape){
+  .sheet-tools {min-height:44px}
+  .sheet-body .rule-notes .wrap {display:grid;max-width:none;grid-template-columns:1fr 1fr;grid-template-areas:"sheet head" "sheet text";gap:12px 18px}
+  .sheet-body .rule-head h2 {font-size:21px}
+  .sheet-body .rule-modes {margin-top:6px}
+  .sheet-body .rule-modes button {font-size:13px}
+  .sheet-body .rule-read p {font-size:13px}
+  .sheet-body .rule-read h3 {font-size:15px}
+}
+
+/* The pen signs the active rule. The path belongs to the instrument,
+   while all words stay as selectable type. */
+.rule-sheet .rule-nib {position:absolute;width:18%;height:auto;left:58%;top:49%;transform:translateY(-98%);pointer-events:none;opacity:0;z-index:2}
+.route-paper .travel-ink {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.travel-ink .travel-plane {transform-origin:0 0}
+@media(max-width:600px) {
+  .route-paper .travel-ink {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .rule-sheet:has(.rule-toggle input:checked) .rule-nib {animation:sign-rule 300ms cubic-bezier(.3,.2,.27,1)}
+  html[data-motion=on] .rule-sheet:has(.rule-toggle input:checked) .rule-effect {animation:expose-rule 260ms var(--ease)}
+  html[data-motion=on] #desk-sheet[data-page=files][open] .dc-card {animation:turn-file 275ms var(--ease);transform-origin:15% 80%}
+  html[data-motion=on] #desk-sheet[data-page=notes][open] .sketchbook .study:not([hidden]) .folio-note {animation:page-corner 295ms var(--ease)}
+  html[data-motion=on] .route-atlas[data-active=shanghai] .travel-ink {animation:map-ink 300ms ease-out}
+  html[data-motion=on] .route-atlas:not([data-active=shanghai]) .travel-ink {animation:map-back 300ms ease-out}
+  html[data-motion=on] .route-atlas:not([data-active=shanghai]) .travel-plane {transform:translate(419px,36px) scaleX(-1) rotate(9deg) scale(.88)}
+}
+@keyframes sign-rule {
+  0% {opacity:0;transform:translate(-12%,-102%) rotate(-10deg)}
+  23% {opacity:1;transform:translate(-12%,-98%) rotate(-7deg)}
+  48% {transform:translate(-3%,-89%) rotate(-6deg)}
+  78% {opacity:1;transform:translate(15%,-108%) rotate(1deg)}
+  100% {opacity:0;transform:translate(22%,-118%) rotate(4deg)}
+}
+@keyframes expose-rule {from{opacity:.2;transform:translate(-5px,-50%) rotate(-3deg)}}
+@keyframes turn-file {from{opacity:.3;transform:translateY(18px) rotate(2deg)}}
+@keyframes page-corner {from{opacity:.6;transform:perspective(1000px) rotateY(-14deg)}}
+@keyframes map-ink {from{opacity:0;transform:translateX(-16px)}}
+@keyframes map-back {from{opacity:0;transform:translateX(16px)}}
+html:not(.js) .footer-brief {display:none}
+.site-footer .footer-brief {color:#144cda;font-family:inherit;min-height:40px}
+#desk-sheet[data-page=brief] {width:min(940px,94vw)}
+#brief-page {background:#f6f6f3}
+.brief-picks {display:flex;align-items:center;justify-content:center;gap:12px 23px;flex-wrap:wrap;padding:14px 18px;border:0;margin:0;background:white;border-bottom:1px solid var(--line)}
+.brief-picks legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.brief-picks p {font-size:13px;color:var(--muted);margin-right:4px}
+.brief-picks label {display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;min-height:32px}
+.brief-picks input {width:16px;height:16px;accent-color:#164acf;margin:0}
+.brief-picks label:has(:checked) {color:#164acf}
+.brief-picks label:has(:disabled) {cursor:default}
+@media(max-width:700px) {
+  .brief-picks p {display:none}
+  .brief-picks {gap:4px 16px;padding:10px}
+  .brief-picks label {font-size:13px}
+}
+@media(max-width:420px){
+  .brief-picks {display:grid;grid-template-columns:auto auto;gap:0 38px;padding-block:5px}
+}
+@media print { .brief-picks {display:none!important} }

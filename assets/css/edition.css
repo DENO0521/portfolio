@@ -1,0 +1,240 @@
+/* The same ink line is used on the cover, in the book and in the travel sketch. */
+.pen-line {display:inline-block;position:relative;white-space:nowrap}
+.pen-line::after {
+  content:"";pointer-events:none;position:absolute;top:91%;left:-2%;width:104%;height:.34em;
+  background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 14' preserveAspectRatio='none' fill='none' stroke='%23144cda' stroke-linecap='round'%3E%3Cpath d='M2 10Q83 -1 174 6' stroke-width='2.5'/%3E%3Cpath d='M13 12Q77 5 139 8' stroke-width='1.4'/%3E%3C/svg%3E");
+  transform-origin:left;
+}
+.hero .hero-description {font-size:clamp(17px,1.4vw,21px);line-height:1.65;letter-spacing:-.025em;font-weight:530}
+.hero-fact {display:flex;align-items:baseline;white-space:nowrap;font-size:clamp(13px,1.05vw,16px);color:var(--ink-2);margin-top:12px;letter-spacing:-.01em}
+.hero-fact span {white-space:nowrap}
+.hero-fact span+span::before {content:"";display:inline-block;vertical-align:middle;background:currentColor;border-radius:50%;width:3px;height:3px;margin:0 .65em}
+.hero-fact b {color:var(--pen);font-weight:630;margin-right:.24em}
+.hero .ask-inline {margin-top:21px}
+.hero .hero-actions {margin-top:24px}
+.monitor .play-key {display:inline-flex;width:auto;aspect-ratio:auto;gap:5px;padding:9px 14px 9px 10px;background:#134ad4;color:white;white-space:nowrap;border-radius:30px;line-height:1.3;font-weight:550;font-size:clamp(12px,1vw,15px);box-shadow:0 3px 11px #0a25793d}
+.monitor .play-key svg {width:1.16em;height:1.16em}
+.monitor:is(:hover,:focus-visible) .play-key {transform:scale(1.055) translateY(-2px)}
+.monitor .desk-label {bottom:79%;pointer-events:none}
+.desk-link .desk-label {pointer-events:none}
+.steam {display:block;width:54%;position:absolute;bottom:91%;left:30%;opacity:0;pointer-events:none;stroke-width:2}
+.coffee:is(:focus-visible,:hover) .steam {opacity:.84}
+html.lit .hero {--ink-2:#dfebff}
+html.lit .hero .play-key {color:#062b70;background:#fff}
+html.lit .hero .pen-line::after {filter:brightness(2.8) saturate(.5)}
+html.lit.past-desk .site-nav {background:#fffffff7;--ink:#141413;--muted:#595957;color:var(--ink)}
+.lit.past-desk .site-cta-link {background:var(--ink);color:#fff;border-color:var(--ink)}
+.lit.past-desk .site-menu-open {color:var(--ink);border-color:#18181740}
+.lit.past-desk .job-compare {color:#1749d6}
+.lit.past-desk .scroll-progress i {background:#144cda}
+@media(min-width:761px) and (max-width:1100px) {
+  .hero-fact {font-size:12px;display:block;white-space:normal;max-width:24em}
+  .hero-fact span {display:block}
+  .hero-fact span+span::before {display:none}
+  .hero .hero-description {font-size:clamp(14px,1.62vw,17px);text-wrap:balance}
+  .hero .hero-actions,.hero .ask-inline {margin-top:15px}
+  .hero .position {flex-wrap:wrap}
+  .monitor .play-key {padding:6px 9px 6px 5px;gap:2px}
+}
+@media(max-width:760px) {
+  .hero .hero-description {font-size:clamp(14px,4vw,19px);text-wrap:balance}
+  .hero-fact {font-size:clamp(12px,3.15vw,15px);margin-top:9px}
+  .hero .hero-actions,.hero .ask-inline {margin-top:17px}
+  .monitor .play-key {padding:6px 7px 6px 4px;gap:1px;font-size:clamp(11px,2.95vw,13px);border-width:1.5px}
+  .monitor .desk-label {display:none}
+}
+@media(max-width:374px) {
+  .hero-fact {white-space:normal;flex-wrap:wrap}
+  .hero-fact span {flex-basis:100%}
+  .hero-fact span+span::before {display:none}
+  .monitor .play-key {padding-inline:4px 6px}
+}
+
+/* A two-page spread with a narrow cloth bookmark and an inset binding. */
+.work-heading {padding-top:clamp(28px,3vw,48px)}
+.work-heading h2 {font-size:clamp(23px,2.25vw,34px)}
+.work-heading h2 span {font-style:italic;color:#3c445b}
+.projects-list {margin-bottom:clamp(20px,2vw,32px);border-bottom:1px solid var(--line)}
+.projects-list a {padding-block:10px 20px}
+.projects-list a[aria-selected=true] i {filter:none}
+.projects-list a[aria-selected=true]::after {bottom:-1px}
+.sketchbook {position:relative;isolation:isolate;perspective:1700px}
+.sketchbook::before,.sketchbook::after {content:"";position:absolute;inset:0 3px -5px;z-index:-1;border:1px solid #c8c6c0;border-radius:5px 10px 8px 5px;background:linear-gradient(90deg,#edece9,#faf9f6 44%,#c8c6c0 50%,#faf9f6 56%,#edece9);pointer-events:none}
+.sketchbook::before {inset:1px 5px -9px;background:#f3f2ef;box-shadow:0 3px 0 #293551,0 20px 26px -22px #17264c58,0 3px 9px #34353712}
+.sketchbook .study {
+  --gutter:clamp(25px,3.35vw,52px);
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:0;position:relative;min-height:clamp(460px,36vw,510px);
+  border:1px solid #d7d5cf;border-radius:5px 8px 8px 5px;padding:0;
+  background:linear-gradient(to right,#fefdfa,#fffefa 42%,#fbfaf6 47%,#f1f0eb 49.25%,#e5e3df 49.85%,#c6c4bf 49.98%,#efeee9 50.16%,#faf9f6 52%,#fffefa 58%,#fffefa);
+}
+.sketchbook .decision {padding:36px var(--gutter) 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.sketchbook .decision .responsibility {font-size:14px;color:#53565d;margin-bottom:21px}
+.sketchbook .responsibility i {font-size:30px}
+.sketchbook .decision h3 {font-size:clamp(27px,2.8vw,42px);letter-spacing:-.055em;line-height:1.33;margin-bottom:4px}
+.sketchbook .decision p:not(.responsibility) {line-height:1.75;font-size:clamp(15px,1.13vw,17px)}
+.sketchbook .try-project {margin-top:20px;gap:12px 20px}
+.sketchbook .study .folio-note {position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border:none;padding:39px var(--gutter) 28px;background:radial-gradient(#394e7c19 .7px,transparent .9px) 0 0/16px 16px;transform-origin:left}
+.folio-note::before {content:"";position:absolute;right:var(--gutter);top:-5px;width:20px;height:29px;background:linear-gradient(90deg,#0b3bbb,#184ddc 30%,#1955dc 75%,#0b39ab);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.folio-note .folio-head {margin-bottom:6px}
+.folio-note .folio-head h4 {font:650 clamp(19px,1.6vw,24px)/1.35 var(--sans);letter-spacing:-.04em}
+.folio-note .folio-head span {font-size:13px}
+.folio-note .folio-material-line {margin-top:13px}
+.folio-note .folio-time {display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;border-bottom:0;padding-bottom:19px;margin:6px 0 0}
+.folio-time {user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;cursor:grab}
+.folio-time.scrubbing,.folio-time.scrubbing label {cursor:grabbing}
+.folio-time::before,.folio-time::after {content:"";position:absolute;bottom:3px;inset-inline:0;height:14px;pointer-events:none;background:repeating-linear-gradient(90deg,#484a5560 0 1px,transparent 1px 5% ) bottom/100% 11px no-repeat,repeating-linear-gradient(90deg,#484a5545 0 1px,transparent 1px 1%) bottom/100% 6px no-repeat;border-bottom:1px solid #484a5580}
+.folio-time::after {background:#164acf;border:0;width:33.33%;bottom:3px;height:2px;transition:transform 250ms var(--ease)}
+.folio-time:has(input[value="trust"]:checked)::after {transform:translateX(100%)}
+.folio-time:has(input[value="follow"]:checked)::after {transform:translateX(200%)}
+.folio-time label {text-align:center}
+.folio-note .folio-time label>span {font-size:15px;border:0;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.folio-time label:has(:checked)::after {content:"";position:absolute;bottom:-19px;left:50%;width:9px;height:9px;border-radius:50%;background:#164acf;box-shadow:0 0 0 4px #fffefa;z-index:1;transform:translateX(-50%)}
+.folio-note .folio-quoted {font-family:"Kaiti SC",STKaiti,KaiTi,var(--serif);font-weight:600;font-size:clamp(25px,2.1vw,32px)}
+.folio-note .folio-quote {padding:22px 0 7px}
+.folio-note .folio-source {margin-top:7px}
+.folio-note .folio-mapping > span {color:var(--pen);font-size:32px}
+.folio-note .folio-options label:hover span,.folio-note summary:hover,.folio-note .folio-material-line a:hover {color:#0a3da6}
+.folio-note .folio-options {position:relative}
+.folio-options label {flex-grow:1}
+.folio-options label>span {justify-content:center;width:100%}
+.folio-note .folio-dots i {border-radius:2px}
+.folio-note .folio-bars .folio-grade i {background:repeating-linear-gradient(125deg,#526ba9 0px 1px,#e5edff 1px 4px);border:1px solid #526ba9}
+.folio-note .folio-bars .folio-grade:last-child i {background:#144cda}
+.page-turn {display:flex;justify-content:center;align-items:center;gap:22px;margin-top:29px}
+.page-turn button {min-height:44px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);flex:1}
+.page-turn button:first-child {justify-content:flex-end}
+.page-turn svg {width:30px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .24s var(--ease)}
+.page-turn button:hover {color:var(--pen)}
+.page-turn button:first-child:hover svg {transform:translateX(-4px)}
+.page-turn button:last-child:hover svg {transform:translateX(4px)}
+.turn-count {font:italic 18px/1.4 var(--serif);white-space:pre;color:var(--pen)}
+@media(max-width:940px) {
+  .projects-list {gap:0 16px}
+  .projects-list a {padding:10px 0}
+  .projects-list i {width:58px}
+  .projects-list a::after {inset:auto 0 -1px}
+  .sketchbook .study {display:block;min-height:0;--gutter:clamp(19px,5vw,40px);background:#fffefa}
+  .sketchbook .decision {padding:30px var(--gutter) 22px}
+  .sketchbook .decision .responsibility {font-size:13px;margin-bottom:15px}
+  .sketchbook .study .folio-note {border-top:1px dashed #21283b44;padding:22px var(--gutter) 10px}
+  .sketchbook .folio-note::before {display:none}
+  .sketchbook .study::before {content:"";position:absolute;right:var(--gutter);top:-4px;width:16px;height:24px;background:#144cda;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+  .sketchbook .try-project {gap:10px 14px}
+  .sketchbook .decision .link-arrow {margin-top:16px}
+  .sketchbook .try-project .link-arrow {margin-top:0}
+  .folio-note .folio-quote {min-height:0}
+  .page-turn {gap:15px}
+}
+@media(max-width:600px) {
+  .work-heading {padding:24px 0 11px}
+  .projects-list a {flex-direction:row;align-items:center;gap:7px;border:0}
+  .projects-list i {width:clamp(35px,11vw,60px)}
+  .projects-list h3 {font-size:clamp(13px,3.45vw,16px);letter-spacing:-.03em}
+  .projects-list p {font-size:11px;line-height:1.45;text-wrap:balance}
+  .sketchbook .decision .responsibility {font-size:12px;margin-bottom:13px;gap:10px}
+  .sketchbook .decision p:not(.responsibility) {font-size:14px;line-height:1.72;margin-top:12px}
+  .sketchbook .decision h3 {font-size:clamp(24px,6.5vw,30px)}
+  .sketchbook .try-project {gap:8px 14px;margin-top:16px}
+  .sketchbook .try-project button {font-size:13px;padding-inline:14px}
+  .sketchbook .decision .link-arrow {font-size:13px}
+  .folio-note .folio-head span {font-size:12px}
+  .folio-note .folio-options {gap:2px 10px}
+  .folio-note .folio-time {gap:0}
+  .folio-note .folio-time label>span {font-size:13px;gap:3px}
+  .folio-note .folio-reading,.folio-note .folio-skill {font-size:14px}
+  .folio-note .folio-quoted {font-size:23px}
+  .folio-note .folio-options:not(.folio-time) label>span {font-size:12px}
+  .page-turn button {gap:6px;font-size:12px}
+  .page-turn {gap:10px}
+  .page-turn svg {width:20px}
+  .turn-count {font-size:15px}
+}
+@media(max-width:374px) {
+  .sketchbook .study {--gutter:15px}
+  .sketchbook .decision .responsibility {gap:6px;font-size:11px}
+  .sketchbook .responsibility i {padding-right:8px;font-size:25px}
+  .sketchbook .study::before {right:12px;width:13px}
+  .folio-note .folio-options {gap:0 5px}
+  .page-turn {gap:6px}
+  .page-turn button {gap:3px}
+  .projects-list p {display:none}
+  .projects-list a {gap:4px}
+}
+
+/* Personal timeline. In narrow windows each illustration shares the same horizon. */
+.journey {padding-block:clamp(48px,5vw,84px)}
+.journey-heading {text-align:center}
+.journey-heading h2 {font:700 clamp(32px,3.5vw,54px)/1.35 var(--serif);letter-spacing:-.045em;margin:13px 0 20px;text-wrap:balance}
+.journey-heading>p:last-child {font-size:clamp(15px,1.22vw,18px);color:var(--ink-2);line-height:1.85}
+.crossing {margin:-1.8% auto -1%;position:relative;isolation:isolate;z-index:-1}
+.crossing img {width:100%;height:auto}
+.crossing img:first-child {filter:grayscale(1)}
+.crossing .waterline {position:absolute;inset:0;overflow:hidden}
+.crossing .waterline img {filter:none}
+.crossing .place {font:italic clamp(17px,1.9vw,31px)/1.2 var(--serif);position:absolute;color:var(--pen);transform:rotate(-7deg)}
+.crossing .west {left:24%;top:21%}
+.crossing .east {right:26%;top:25%}
+.chapters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,69px)}
+.chapters .locale {display:flex;align-items:center;gap:13px;color:var(--muted);font-size:14px}
+.locale span {font:italic 24px/1.2 var(--serif);color:var(--pen)}
+.locale::after {content:"";flex:1;height:1px;background:var(--line)}
+.chapters h3 {font-weight:590;font-size:clamp(19px,1.5vw,24px);margin:14px 0 10px;letter-spacing:-.035em}
+.chapters article>p:last-child {color:var(--muted);font-size:15px;line-height:1.8}
+.chapters a {display:inline-block;color:var(--pen);font-size:14px}
+.chapters a:hover {text-decoration:underline}
+.journey .journey-cv {margin:32px auto 0;display:flex;width:max-content;min-height:44px}
+@media(max-width:820px){
+  .chapters {grid-template-columns:1fr;gap:28px}
+  .chapters h3 {margin:7px 0}
+  .journey-heading h2 {font-size:clamp(26px,5.8vw,34px)}
+  .crossing {margin:4px -4% 15px}
+  .crossing .place {font-size:clamp(12px,3.1vw,19px);top:16%}
+  .journey-heading p:last-child {font-size:14px}
+  .journey-heading br {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .hero .pen-line::after {animation:ink-mark .26s .65s var(--ease) backwards}
+  html[data-motion=on] .sketchbook.opened .pen-line::after {animation:ink-mark .26s var(--ease)}
+  html[data-motion=on] .sketchbook.opened .folio-time::after {animation:ink-arrive .2s .65s ease backwards}
+  html[data-motion=on] .sketchbook.opened .folio-time label:has(:checked)::after {animation:ink-arrive .2s 1.3s ease backwards}
+  html[data-motion=on] .sketchbook[data-direction] .study:not([hidden]) {animation:leaf-open 290ms var(--ease);transform-origin:50% 50%}
+  html[data-motion=on] .sketchbook[data-direction=prev] .study {--angle:6deg;--shift:-12px}
+  html[data-motion=on] .sketchbook[data-direction=next] .study {--angle:-6deg;--shift:12px}
+  html[data-motion=on] .sketchbook[data-direction=prev] .decision {position:relative;--hinge:right;--flip:112deg}
+  html[data-motion=on] .sketchbook[data-direction=prev] .study:not([hidden]) .decision::after,
+  html[data-motion=on] .sketchbook[data-direction=next] .study:not([hidden]) .folio-note::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fcfbf8,#fffefa 78%,#edeae5);transform-origin:var(--hinge,left);animation:paper-over 280ms var(--ease) both}
+  html[data-motion=on] .crossing.opened .waterline {animation:open-wash .3s var(--ease) backwards}
+  html[data-motion=on] .crossing.opened .waterline img {animation:hold-print .3s var(--ease) backwards}
+  html[data-motion=on] .crossing.opened .place {animation:ink-arrive .2s .65s ease backwards}
+  html[data-motion=on] .crossing.opened .east {animation-delay:1.3s}
+  html[data-motion=on] .coffee:is(:focus-visible,:hover) .steam {animation:wisp .3s ease-out}
+}
+@keyframes wisp {from {transform:translateY(9px);opacity:0}}
+@keyframes ink-arrive {from {opacity:0}}
+@keyframes ink-mark {from {transform:scaleX(0)}}
+@keyframes leaf-open {from{transform:translateX(var(--shift)) rotateY(var(--angle));opacity:.38}to{transform:none;opacity:1}}
+@keyframes paper-over {0%{opacity:.96;transform:perspective(1100px) rotateY(-1deg)}85%,100%{transform:perspective(1100px) rotateY(var(--flip,-112deg));opacity:0}}
+/* The cover meets the top of the next page exactly at the navigation bar. */
+html:has(.sketchbook) {scroll-padding-top:80px}
+@media(max-width:820px){html:has(.sketchbook) {scroll-padding-top:66px}}
+.sketchbook .folio-source figure img {width:auto;height:auto;max-width:100%;max-height:260px}
+.sketchbook .folio-source[open] figure {margin-bottom:10px}
+.journey-heading>p:last-child,.chapters article>p:last-child {text-wrap:pretty}
+.js[data-motion=on] .crossing:not(.opened) :is(.waterline,.place) {opacity:0}
+html:not(.js) :is(.rule-modes,.rule-sheet,.folio-options,.page-turn) {display:none}
+html:not(.js) .rule-notes .wrap {display:block}
+html:not(.js) .rule-read>div[hidden] {display:block!important}
+html:not(.js) .rule-read>div {margin-top:26px}
+/* Keep the ruler under the pointer as the note changes from one to two lines. */
+@media (min-width:941px) {
+  .sketchbook .study .folio-note {justify-content:flex-start;padding-top:clamp(42px,4vw,60px)}
+  .folio-note .folio-quote {min-height:161px;align-content:start}
+}
+
+@media(min-width:941px) and (max-height:875px) {
+  .work-heading {padding-block:18px 8px}
+  .projects-list {margin-bottom:22px}
+  .projects-list a {padding-block:8px 14px}
+  .projects-list i {width:min(6.6vw,78px)}
+  .page-turn {margin-top:20px}
+}
